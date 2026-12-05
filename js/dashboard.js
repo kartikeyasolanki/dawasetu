@@ -30,6 +30,8 @@
     ["grp", "Prove"], ["impact", "Impact & ROI", I.impact], ["integ", "Integrations & audit", I.integ],
     ["grp", "Grow"], ["future", "Future scope", I.future], ["method", "How it works", I.method],
   ];
+  const PH = window.DSPhase;
+  if (PH) { NAV.splice(NAV.length - 2, 0, ["grp", "Phase 2 · 3 preview"], ...PH.nav.map(n => [n[0], n[1], `<span class="emo">${n[2]}</span>`])); }
   const TITLES = { command: ["Command centre", "Palghar district · 46 primary health centres · 12 essential medicines"],
     centres: ["Health centres", "Every centre, every medicine: days of stock left"],
     logistics: ["Routes & purchase orders", "One van run picks up and drops off many medicines"],
@@ -38,6 +40,7 @@
     integ: ["Integrations & audit trail", "How DawaSetu plugs into government systems"],
     future: ["Future scope", "One engine for every essential supply chain in public health"],
     method: ["How it works", "Data, forecasting, optimisation and the team"] };
+  if (PH) Object.assign(TITLES, PH.titles);
   let view = "command";
   const ROUTE_COLORS = ["#2C5BA8", "#F4A340", "#2FA37A", "#6E5BD6", "#E5484D", "#0EA5B7", "#B45309", "#DB2777", "#65A30D", "#7C3AED"];
 
@@ -62,7 +65,8 @@
       </aside>
       <section class="main">
         <header class="top">
-          <div><h2 id="vt"></h2><div class="sub" id="vs"></div></div>
+          <button class="iconbtn menuBtn" id="menuBtn" title="Menu">${ic('<path d="M4 7h16M4 12h16M4 17h16"/>')}</button>
+          <div class="ttl"><h2 id="vt"></h2><div class="sub" id="vs"></div></div>
           <div class="sp"></div>
           <span class="chip syn">● Synthetic demo data</span>
           <span class="chip" id="scChip"></span>
@@ -74,12 +78,14 @@
         </div>
       </section>
     </div>
-    <div class="scrim" id="scrim"></div>
+    <div class="scrim" id="scrim"></div><div class="navscrim" id="navScrim"></div>
     <aside class="drawer" id="drawer"><div class="hd"><div id="dTitle" style="flex:1"></div><button class="iconbtn" id="dClose">${I.x}</button></div><div class="bd" id="dBody"></div></aside>`;
     $("#enter").onclick = () => { $("#splash").classList.add("gone"); setTimeout(() => introZoom(), 300); };
     if (sessionStorage.getItem("ds-entered")) { $("#splash").classList.add("gone"); }
     $("#enter").addEventListener("click", () => sessionStorage.setItem("ds-entered", 1));
     $$(".nav").forEach(b => b.onclick = () => show(b.dataset.v));
+    const rail = $(".rail"); $("#menuBtn").onclick = () => { rail.classList.add("open"); $("#navScrim").classList.add("on"); };
+    $("#navScrim").onclick = () => { rail.classList.remove("open"); $("#navScrim").classList.remove("on"); };
     $("#themeBtn").onclick = () => { const t = DS.state.theme === "dark" ? "light" : "dark"; document.documentElement.dataset.theme = t; DS.set({ theme: t }); $("#themeBtn").innerHTML = t === "dark" ? I.sun : I.moon; };
     $("#qrBtn").onclick = showQR;
     $("#scrim").onclick = $("#dClose").onclick = closeDrawer;
@@ -88,6 +94,8 @@
   }
   function show(v) {
     view = v;
+    $(".rail").classList.remove("open"); $("#navScrim").classList.remove("on");
+    $(".content").scrollTop = 0;
     $$(".nav").forEach(b => b.classList.toggle("on", b.dataset.v === v));
     $$(".view").forEach(x => x.classList.toggle("on", x.id === "v-" + v));
     $("#vt").textContent = TITLES[v][0]; $("#vs").textContent = TITLES[v][1];
@@ -99,6 +107,7 @@
     const r = DS.result();
     const reds = new Set(); for (const p of D.phcs) if (D.meds.some((m, i) => (DS.state.applied ? r.after : r.before)[p.id][i].status === "red")) reds.add(p.id);
     $("#navRed").textContent = reds.size || ""; $("#navRed").style.display = reds.size ? "" : "none";
+    if (PH && PH.titles[v]) { if (why === "audit") return; return PH.render(v, $("#v-" + v), { show }); }
     ({ command: renderCommand, centres: renderCentres, logistics: renderLogistics, sim: renderSim, impact: renderImpact, integ: renderInteg, future: renderFuture, method: renderMethod })[v](why);
   }
 
@@ -515,7 +524,8 @@
       ["Days 16–45", "Shadow mode", "DawaSetu plans every week; officers compare with their own decisions"],
       ["Days 46–75", "Live transfers", "Officers approve the plan · vans follow DawaSetu routes · SMS fallback on"],
       ["Days 76–90", "Measure & scale", "Stock-out days, out-of-pocket spend, wastage vs. last year → case for state rollout"]];
-    el.innerHTML = `<div class="three">${F.map(f => `<div class="card future"><span class="tag blue soon">${f[4]}</span><div class="feature"><div class="ic" style="background:${f[3]}">${f[0]}</div><div><h3>${f[1]}</h3><div class="muted" style="font-size:13px">${f[2]}</div></div></div></div>`).join("")}</div>
+    el.innerHTML = `<div class="three">${F.map((f, i) => `<div class="card future" data-go="${["cold", "blood", "jak", "state", "climate", "signals"][i]}" style="cursor:pointer"><span class="tag blue soon">${f[4]} · try it →</span><div class="feature"><div class="ic" style="background:${f[3]}">${f[0]}</div><div><h3>${f[1]}</h3><div class="muted" style="font-size:13px">${f[2]}</div></div></div></div>`).join("")}</div>
+      <div class="hint" style="margin:10px 2px 0">Each card opens a working preview of that module on synthetic data.</div>
       <div class="card" style="margin-top:16px"><h3>90-day Palghar pilot</h3><div class="hint">How we would prove it in the real district</div>
         <svg viewBox="0 0 1000 150" width="100%">${P.map((p, i) => `<g transform="translate(${i * 250},0)"><rect x="4" y="20" width="238" height="10" rx="5" fill="${["#2C5BA8", "#6E5BD6", "#F4A340", "#2FA37A"][i]}"/><circle cx="10" cy="25" r="9" fill="#fff" stroke="${["#2C5BA8", "#6E5BD6", "#F4A340", "#2FA37A"][i]}" stroke-width="4"/>
         <text x="4" y="58" style="font:700 13px SG;fill:var(--text)">${p[0]} · ${p[1]}</text><foreignObject x="4" y="66" width="232" height="80"><div xmlns="http://www.w3.org/1999/xhtml" style="font-size:12px;color:var(--muted);line-height:1.4">${p[2]}</div></foreignObject></g>`).join("")}</svg></div>
@@ -523,6 +533,7 @@
         <div><b>Who pays</b><div class="muted">State health department, under the National Health Mission's supply-chain budget. Pilots can be CSR-funded.</div></div>
         <div><b>How</b><div class="muted">Software-as-a-service per district per year, plus one-time integration and training.</div></div>
         <div><b>Why they buy</b><div class="muted">Fewer stock-outs (an NHM indicator), less expired stock, lower emergency local purchase, and an audit trail.</div></div></div></div>`;
+    $$("[data-go]", el).forEach(c => c.onclick = () => show(c.dataset.go));
   }
 
   // ================= METHOD =================

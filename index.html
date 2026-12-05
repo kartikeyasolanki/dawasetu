@@ -30,6 +30,7 @@
   const q = new URLSearchParams(location.search);
   const standalone = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone;
   const isPhone = q.get("view") === "phone" || (q.get("view") !== "desk" && (standalone || window.innerWidth < 760));
+  if (!isPhone) document.write('<script src="js/phase.js"><\/script>');
   document.write('<script src="js/' + (isPhone ? 'phone' : 'dashboard') + '.js"><\/script>');
   if (isPhone) document.write('<script src="vendor/jsQR.js"><\/script>');
   else document.write('<script src="vendor/qrcode.js"><\/script>');
