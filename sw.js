@@ -1,5 +1,5 @@
 /* DawaSetu offline cache: the whole app works with no network once opened. */
-const CACHE = "dawasetu-v1796478586";
+const CACHE = "dawasetu-v1796479272";
 const ASSETS = [
 "./css/app.css",
 "./data/ds-data.js",
