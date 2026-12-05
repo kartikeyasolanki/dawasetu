@@ -1,5 +1,5 @@
 /* DawaSetu offline cache: the whole app works with no network once opened. */
-const CACHE = "dawasetu-v1796485097";
+const CACHE = "dawasetu-v1796485395";
 const ASSETS = [
 "./css/app.css",
 "./data/ds-data.js",
@@ -37,8 +37,14 @@ self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Pr
 self.addEventListener("fetch", e => {
   const u = new URL(e.request.url);
   if (e.request.method !== "GET" || u.origin !== location.origin) return; // chatbot calls go straight to the network
-  e.respondWith(caches.match(e.request, { ignoreSearch: true }).then(hit => {
-    const net = fetch(e.request).then(r => { if (r.ok) { const copy = r.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); } return r; }).catch(() => hit);
-    return hit || net;
+  // Network first, so updates show at once; the saved copy is used when offline or the network is very slow.
+  e.respondWith(new Promise(resolve => {
+    let done = false;
+    const fromCache = () => caches.match(e.request, { ignoreSearch: true }).then(hit => hit || caches.match("./"));
+    const t = setTimeout(() => fromCache().then(hit => { if (hit && !done) { done = true; resolve(hit); } }), 4000);
+    fetch(e.request, { cache: "no-cache" }).then(r => {
+      if (r.ok) { const copy = r.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); }
+      if (!done) { done = true; clearTimeout(t); resolve(r); }
+    }).catch(() => fromCache().then(hit => { if (!done) { done = true; clearTimeout(t); resolve(hit || Response.error()); } }));
   }));
 });
