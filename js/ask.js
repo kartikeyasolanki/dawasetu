@@ -113,9 +113,9 @@
       const res = await fetch(ep, { method: "POST", headers: { "Content-Type": "application/json" }, signal: ctrl.signal,
         body: JSON.stringify({ question: q, context: contextText(), history: history.slice(-6), lang: DS.state.lang || "en" }) });
       const j = await res.json().catch(() => ({}));
-      if (!res.ok || !j.answer) return j.error ? { text: null, note: j.error } : null;
+      if (!res.ok || !j.answer) return { text: null, note: j.error ? "server: " + j.error : "server status " + res.status };
       return { text: j.answer };
-    } catch (e) { return null; } finally { clearTimeout(tm); }
+    } catch (e) { return { text: null, note: location.protocol === "file:" ? "opened from a file, not the website" : "could not reach the Claude server (" + (e.name === "AbortError" ? "timed out" : "blocked by network or browser") + ")" }; } finally { clearTimeout(tm); }
   }
 
   function mount(host, mode) {
@@ -144,7 +144,7 @@
       const t = add("ai", '<span class="typing"><span></span><span></span><span></span></span>');
       let res = await online(q), src;
       if (res && res.text) src = "Claude · from this plan";
-      else { res = { text: offline(q) }; src = "Offline answer · from this plan"; }
+      else { const why = res && res.note ? " · " + res.note : ""; res = { text: offline(q) }; src = "Offline answer · from this plan" + why; console.warn("[Ask DawaSetu] offline fallback" + why); }
       t.innerHTML = esc(res.text) + `<span class="src">${src}</span>`;
       history.push({ role: "user", content: q }, { role: "assistant", content: res.text.slice(0, 1200) });
       msgs.scrollTop = msgs.scrollHeight; busy = false;
