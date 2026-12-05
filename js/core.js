@@ -99,7 +99,7 @@
     const t0 = performance.now();
     return new Promise(res => {
       function step(t) {
-        const k = Math.min(1, (t - t0) / ms), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+        const k = Math.max(0, Math.min(1, (t - t0) / ms)), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
         svg.setAttribute("viewBox", from.map((f, i) => f + (to[i] - f) * e).join(" "));
         if (k < 1) requestAnimationFrame(step); else res();
       }
@@ -117,10 +117,11 @@
   function countTo(el, to, ms, f) {
     const from = parseFloat(el.dataset.v || 0), t0 = performance.now(); el.dataset.v = to;
     (function step(t) {
-      const k = Math.min(1, (t - t0) / (ms || 900)), e = 1 - Math.pow(1 - k, 3);
+      const k = Math.max(0, Math.min(1, (t - t0) / (ms || 900))), e = 1 - Math.pow(1 - k, 3);
       el.textContent = (f || fmt)(from + (to - from) * e);
       if (k < 1) requestAnimationFrame(step);
     })(t0);
+    clearTimeout(el._ct); el._ct = setTimeout(() => { el.textContent = (f || fmt)(to); }, (ms || 900) + 150); // final value even if animation frames are paused
   }
   function toast(msg, icon) {
     let t = document.getElementById("toast");
