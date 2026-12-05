@@ -1,0 +1,43 @@
+/* DawaSetu offline cache: the whole app works with no network once opened. */
+const CACHE = "dawasetu-v1796478120";
+const ASSETS = [
+"./css/app.css",
+"./data/ds-data.js",
+"./data/geo.js",
+"./fonts/Inter-Bold.woff2",
+"./fonts/Inter-Medium.woff2",
+"./fonts/Inter-Regular.woff2",
+"./fonts/Inter-SemiBold.woff2",
+"./fonts/NotoDeva.woff2",
+"./fonts/SpaceGrotesk.woff2",
+"./icons/icon-180.png",
+"./icons/icon-192.png",
+"./icons/icon-32.png",
+"./icons/icon-512.png",
+"./icons/logo-mark-light.svg",
+"./icons/logo-mark.svg",
+"./index.html",
+"./js/ask.js",
+"./js/config.js",
+"./js/core.js",
+"./js/dashboard.js",
+"./js/engine.js",
+"./js/i18n.js",
+"./js/phone.js",
+"./js/scenarios.js",
+"./manifest.webmanifest",
+"./showcase.html",
+"./vendor/jsQR.js",
+"./vendor/qrcode.js",
+"./"
+];
+self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting())); });
+self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
+self.addEventListener("fetch", e => {
+  const u = new URL(e.request.url);
+  if (e.request.method !== "GET" || u.origin !== location.origin) return; // chatbot calls go straight to the network
+  e.respondWith(caches.match(e.request, { ignoreSearch: true }).then(hit => {
+    const net = fetch(e.request).then(r => { if (r.ok) { const copy = r.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); } return r; }).catch(() => hit);
+    return hit || net;
+  }));
+});

@@ -1,0 +1,278 @@
+{
+ "Aina": {
+  "taluka": "Dahanu",
+  "lat": null,
+  "lon": null,
+  "src": null
+ },
+ "Ashagad": {
+  "taluka": "Dahanu",
+  "lat": null,
+  "lon": null,
+  "src": null
+ },
+ "Chandrapada": {
+  "taluka": "Dahanu",
+  "lat": null,
+  "lon": null,
+  "src": null
+ },
+ "Chinchani": {
+  "taluka": "Dahanu",
+  "lat": null,
+  "lon": null,
+  "src": null
+ },
+ "Dhundalwadi": {
+  "taluka": "Dahanu",
+  "lat": null,
+  "lon": null,
+  "src": null
+ },
+ "Ganjad": {
+  "taluka": "Dahanu",
+  "lat": null,
+  "lon": null,
+  "src": null
+ },
+ "Gholwad": {
+  "taluka": "Dahanu",
+  "lat": null,
+  "lon": null,
+  "src": null
+ },
+ "Saiwan": {
+  "taluka": "Dahanu",
+  "lat": null,
+  "lon": null,
+  "src": null
+ },
+ "Tawa": {
+  "taluka": "Dahanu",
+  "lat": null,
+  "lon": null,
+  "src": null
+ },
+ "Jamsar": {
+  "taluka": "Jawhar",
+  "lat": null,
+  "lon": null,
+  "src": null
+ },
+ "Nandgaon": {
+  "taluka": "Jawhar",
+  "lat": null,
+  "lon": null,
+  "src": null
+ },
+ "Sakharshet": {
+  "taluka": "Jawhar",
+  "lat": null,
+  "lon": null,
+  "src": null
+ },
+ "Sakur": {
+  "taluka": "Jawhar",
+  "lat": null,
+  "lon": null,
+  "src": null
+ },
+ "Ase": {
+  "taluka": "Mokhada",
+  "lat": null,
+  "lon": null,
+  "src": null
+ },
+ "Khodala": {
+  "taluka": "Mokhada",
+  "lat": null,
+  "lon": null,
+  "src": null
+ },
+ "Morhanda": {
+  "taluka": "Mokhada",
+  "lat": null,
+  "lon": null,
+  "src": null
+ },
+ "Washala": {
+  "taluka": "Mokhada",
+  "lat": null,
+  "lon": null,
+  "src": null
+ },
+ "Dandi": {
+  "taluka": "Palghar",
+  "lat": null,
+  "lon": null,
+  "src": null
+ },
+ "Durves": {
+  "taluka": "Palghar",
+  "lat": null,
+  "lon": null,
+  "src": null
+ },
+ "Edvan": {
+  "taluka": "Palghar",
+  "lat": null,
+  "lon": null,
+  "src": null
+ },
+ "Kelwa Mahim": {
+  "taluka": "Palghar",
+  "lat": null,
+  "lon": null,
+  "src": null
+ },
+ "Maswan": {
+  "taluka": "Palghar",
+  "lat": null,
+  "lon": null,
+  "src": null
+ },
+ "Murbe": {
+  "taluka": "Palghar",
+  "lat": null,
+  "lon": null,
+  "src": null
+ },
+ "Saphale": {
+  "taluka": "Palghar",
+  "lat": null,
+  "lon": null,
+  "src": null
+ },
+ "Satpati": {
+  "taluka": "Palghar",
+  "lat": null,
+  "lon": null,
+  "src": null
+ },
+ "Somta": {
+  "taluka": "Palghar",
+  "lat": null,
+  "lon": null,
+  "src": null
+ },
+ "Tarapur": {
+  "taluka": "Palghar",
+  "lat": null,
+  "lon": null,
+  "src": null
+ },
+ "Amgaon": {
+  "taluka": "Talasari",
+  "lat": 20.189743,
+  "lon": 72.883521,
+  "src": "ps-talasari"
+ },
+ "Sutrakar": {
+  "taluka": "Talasari",
+  "lat": 20.139745,
+  "lon": 72.93506,
+  "src": "ps-talasari"
+ },
+ "Udhava": {
+  "taluka": "Talasari",
+  "lat": 20.093385,
+  "lon": 73.009483,
+  "src": "ps-talasari"
+ },
+ "Vasa": {
+  "taluka": "Talasari",
+  "lat": 20.112308,
+  "lon": 72.857835,
+  "src": "ps-talasari"
+ },
+ "Gorha": {
+  "taluka": "Wada",
+  "lat": null,
+  "lon": null,
+  "src": null
+ },
+ "Khanivali": {
+  "taluka": "Wada",
+  "lat": null,
+  "lon": null,
+  "src": null
+ },
+ "Kudus": {
+  "taluka": "Wada",
+  "lat": null,
+  "lon": null,
+  "src": null
+ },
+ "Parali": {
+  "taluka": "Wada",
+  "lat": null,
+  "lon": null,
+  "src": null
+ },
+ "Agashi": {
+  "taluka": "Vasai",
+  "lat": null,
+  "lon": null,
+  "src": null
+ },
+ "Bhatane": {
+  "taluka": "Vasai",
+  "lat": null,
+  "lon": null,
+  "src": null
+ },
+ "Chandansar": {
+  "taluka": "Vasai",
+  "lat": null,
+  "lon": null,
+  "src": null
+ },
+ "Navghar": {
+  "taluka": "Vasai",
+  "lat": null,
+  "lon": null,
+  "src": null
+ },
+ "Nirmal": {
+  "taluka": "Vasai",
+  "lat": null,
+  "lon": null,
+  "src": null
+ },
+ "Parol": {
+  "taluka": "Vasai",
+  "lat": null,
+  "lon": null,
+  "src": null
+ },
+ "Kaman": {
+  "taluka": "Vasai",
+  "lat": null,
+  "lon": null,
+  "src": null
+ },
+ "Sopara": {
+  "taluka": "Vasai",
+  "lat": null,
+  "lon": null,
+  "src": null
+ },
+ "Kurze": {
+  "taluka": "Vikramgad",
+  "lat": null,
+  "lon": null,
+  "src": null
+ },
+ "Talwada": {
+  "taluka": "Vikramgad",
+  "lat": null,
+  "lon": null,
+  "src": null
+ },
+ "Malwada": {
+  "taluka": "Vikramgad",
+  "lat": null,
+  "lon": null,
+  "src": null
+ }
+}

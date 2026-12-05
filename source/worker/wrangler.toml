@@ -1,0 +1,7 @@
+name = "dawasetu-ask"
+main = "ask-worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+ALLOWED_ORIGIN = "https://REPLACE-WITH-YOUR-GITHUB-USERNAME.github.io"
+# The API key is NOT here. Add it as an encrypted secret:  npx wrangler secret put ANTHROPIC_API_KEY

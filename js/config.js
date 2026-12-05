@@ -1,0 +1,8 @@
+/* Public settings. No secrets here: this file is public. */
+window.DS_CONFIG = {
+  // Address of the Ask DawaSetu proxy (Cloudflare Worker). The API key lives only in Cloudflare's secret settings.
+  askEndpoint: "",
+  // Public address of this app (used for the QR code)
+  publicUrl: "",
+  team: { lead: "Kartikeya Solanki", members: ["Hrishikesh Shashikant Deshmukh", "Keerthivasan J"], institute: "IIM Mumbai" },
+};
