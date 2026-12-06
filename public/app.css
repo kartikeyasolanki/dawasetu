@@ -290,3 +290,22 @@ h3.pt{margin-top:22px}
   .sheetwrap{align-items:flex-end}
   .sheet{width:100%;border-radius:22px 22px 0 0;max-height:88vh}
 }
+
+/* added: voice, delivery modes, refill switches */
+.search .mic{width:44px;height:44px;margin-right:6px;border-radius:12px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--teal3),var(--teal));flex:none}
+.search .mic.on{background:linear-gradient(135deg,#F27378,var(--red));animation:micp 1s infinite}
+@keyframes micp{50%{box-shadow:0 0 0 8px rgba(217,63,69,.2)}}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.modes button{display:grid;grid-template-columns:auto 1fr;column-gap:8px;text-align:left;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;background:#fff}
+.modes button svg{grid-row:span 2;color:var(--teal);margin-top:2px}
+.modes button b{font-size:14px}.modes button span{font-size:12px;color:var(--mute)}
+.modes button.on{border-color:var(--teal);background:var(--mint2);box-shadow:0 0 0 3px rgba(19,160,138,.15)}
+.modes button:disabled{opacity:.5;cursor:not-allowed}
+.pc1 h3{cursor:pointer}.pc1 h3:hover{text-decoration:underline}
+.sw{position:relative;display:inline-block;width:44px;height:26px;flex:none;margin:0!important}
+.sw input{opacity:0;width:0;height:0}
+.sw i{position:absolute;inset:0;border-radius:13px;background:#CBD6D3;transition:.2s}
+.sw i::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:.2s}
+.sw input:checked+i{background:var(--teal3)}
+.sw input:checked+i::after{transform:translateX(18px)}
+.rx.refill>div:first-child{background:var(--cream);color:var(--saffron-d)}

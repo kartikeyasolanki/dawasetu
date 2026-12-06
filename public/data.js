@@ -39,7 +39,7 @@
     { id: "adr", name: "Adrenaline 1 mg/ml injection", form: "ampoule", mrp: 18, ja: 18, rx: true, cat: "Emergency", emergency: true },
     { id: "act", name: "Artemether-Lumefantrine (malaria)", form: "pack of 24", mrp: 140, ja: 60, rx: true, cat: "Malaria" },
   ];
-  const first = ["Shree Sai", "Om", "Aarogya", "Sai Kripa", "Jai Ambe", "Navjeevan", "Sanjeevani", "Mahalaxmi", "Ganesh", "Siddhivinayak", "Krishna", "Swami Samarth", "Lifeline", "Dhanvantari", "Shubham", "Kalpataru", "Parth", "Mauli", "Shivam", "Apna"];
+  const first = ["Shree Sai", "Om", "Aarogya", "Jai Ambe", "Navjeevan", "Sanjeevani", "Mahalaxmi", "Ganesh", "Siddhivinayak", "Krishna", "Swami Samarth", "Lifeline", "Dhanvantari", "Shubham", "Kalpataru", "Parth", "Mauli", "Shivam", "Apna"];
   const last = ["Medical", "Chemists", "Medicals & General", "Pharmacy", "Medico", "Drug House", "Health Mart"];
   const area = { powai: ["Hiranandani Gardens", "IIT Main Gate Road", "Chandivali", "Saki Vihar Road", "Raheja Vihar"], andheri: ["Lokhandwala", "Four Bungalows", "Versova Road", "SV Road", "DN Nagar"], bandra: ["Hill Road", "Linking Road", "Pali Naka", "Bandstand"], dadar: ["Gokhale Road", "Ranade Road", "Dadar TT", "Shivaji Park"], kurla: ["LBS Marg", "Station Road", "Nehru Nagar", "BKC Road"], ghatkopar: ["Pant Nagar", "Rajawadi", "MG Road", "Garodia Nagar"], borivali: ["IC Colony", "Chandavarkar Road", "Shimpoli"], malad: ["Marve Road", "Evershine Nagar", "SV Road"], dharavi: ["90 Feet Road", "Sion-Dharavi Link Road"], colaba: ["Colaba Causeway"] };
   const pharmacies = []; let n = 0;

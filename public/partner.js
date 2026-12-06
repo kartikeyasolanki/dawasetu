@@ -26,6 +26,7 @@
           <a href="#dash" class="on">${ICONS.grid}Dashboard</a>
           <a href="#res">${ICONS.bag}Reservations<em id="navc"></em></a>
           <a href="#stock">${ICONS.box}Stock</a>
+          <a href="#expiry">${ICONS.clock}Near expiry</a>
           <a href="#insights">${ICONS.chart}Demand insights</a>
           <a href="#plan">${ICONS.card}Plan and billing</a>
         </nav>
@@ -47,6 +48,9 @@
             <input class="sfind" id="sfind" placeholder="Find a medicine in your stock">
             <div class="scroll"><table class="stbl"><thead><tr><th>Medicine</th><th>Status</th><th>Qty</th></tr></thead><tbody id="stb"></tbody></table></div></div>
         </section>
+        <section class="box" id="expiry"><div class="bh"><h2>${ICONS.clock}Near-expiry stock: sell it, don't bin it</h2><span class="muted">DawaSetu Grid preview · links your shop to government PHCs nearby</span></div>
+          <div id="expList"></div>
+          <div class="tip">${ICONS.trend}<div>Instead of expiring on your shelf, medicines with 2 to 4 months left are offered to PHCs that are about to run out. The PHC pays a rate agreed with the district, and the government van picks it up on its route.</div></div></section>
         <section class="g2">
           <div class="box" id="insights"><div class="bh"><h2>${ICONS.chart}Searched near you, last 7 days</h2><span class="muted">Medicines people looked for within 2 km</span></div>
             <div class="bars" id="bars"></div>
@@ -68,7 +72,7 @@
       </main></div>`;
     $$(".side nav a").forEach(a => a.onclick = e => { e.preventDefault(); $$(".side nav a").forEach(x => x.classList.remove("on")); a.classList.add("on"); const t = $(a.getAttribute("href")); t && t.scrollIntoView({ behavior: "smooth", block: "start" }); });
     $("#sfind").oninput = e => { st.find = e.target.value.toLowerCase(); stock(); };
-    reservations(); stock(); insights();
+    reservations(); stock(); insights(); expiry();
   }
 
   function reservations() {
@@ -81,7 +85,7 @@
       const m = med(r.mid), mine = r.pid === p.id, have = p.stock[r.mid] || 0;
       return `<article class="inc ${r.status}" data-id="${r.id}">
         <div class="i1"><div><h3>${esc(r.mname)} × ${r.qty}</h3><p>${esc(r.who)}${r.abha ? " · ABHA linked" : ""} · ${new Date(r.at).toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" })}${mine ? "" : ` · for ${esc(r.pname)} (shown for demo)`}</p></div><b>${rs(r.amount)}</b></div>
-        <div class="i2">${r.rx ? `<span class="tag rx">${ICON.rx}e-prescription shared via ABHA</span>` : `<span class="tag ok">No prescription needed</span>`}<span class="tag">${have} in stock</span>${m && m.cold ? `<span class="tag cold">${ICON.snow}Keep cold</span>` : ""}</div>
+        <div class="i2">${r.mode === "delivery" ? `<span class="tag ja">${ICON.nav}Home delivery · ₹30</span>` : `<span class="tag">Counter pickup</span>`}${r.rx ? `<span class="tag rx">${ICON.rx}e-prescription shared via ABHA</span>` : `<span class="tag ok">No prescription needed</span>`}<span class="tag">${have} in stock</span>${m && m.cold ? `<span class="tag cold">${ICON.snow}Keep cold</span>` : ""}</div>
         <div class="i3">${r.status === "requested" ? `<button class="btn sm" data-a="accept">${ICON.check}Accept and hold</button><button class="btn red sm" data-a="decline">Can't hold</button>${r.rx ? `<button class="btn ghost sm" data-a="rx">${ICON.rx}View prescription</button>` : ""}` :
           r.status === "ready" ? `<span class="codebig">${r.code}</span><span class="muted small">Held till ${new Date(r.holdTill).toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" })}</span><button class="btn ghost sm" data-a="picked">Mark picked up</button>` :
           r.status === "declined" ? `<span class="muted small">Declined · customer offered the next nearest partner</span>` : `<span class="muted small">${ICON.check} Picked up</span>`}</div></article>`;
@@ -98,6 +102,21 @@
       if (a === "picked") { S.update(id, { status: "picked" }); toast(`${ICON.check} Marked as picked up.`, "ok"); }
       if (a === "rx") toast(`${ICON.rx} e-Prescription: MCGM UHC Powai, Dr. A. Kulkarni, 2 Dec 2026 (demo, consent valid 24 h)`);
     });
+  }
+
+  const exp = [
+    { id: "amox", batch: "AMX24K19", qty: 12, exp: "Feb 2027", days: 72, phc: "MCGM Urban Health Centre, Chandivali", dkm: 1.8, need: "runs out in 5 days", rate: 0.7 },
+    { id: "ors", batch: "ORS2409B", qty: 40, exp: "Mar 2027", days: 98, phc: "MCGM Dispensary, Saki Naka", dkm: 3.1, need: "diarrhoea cases up this week", rate: 0.8 },
+    { id: "ifa", batch: "IFA24H07", qty: 25, exp: "Jan 2027", days: 41, phc: "MCGM Maternity Home, Powai", dkm: 2.4, need: "antenatal clinic on Tuesday", rate: 0.65 },
+  ];
+  const expSt = {};
+  function expiry() {
+    $("#expList").innerHTML = `<table class="stbl"><thead><tr><th>Medicine and batch</th><th>Expires</th><th>Qty</th><th>Matched PHC</th><th></th></tr></thead><tbody>${exp.map((x, i) => { const m = med(x.id), s = expSt[i], val = x.qty * m.mrp * x.rate;
+      return `<tr><td class="mn"><b>${esc(m.name)}</b><span>Batch ${x.batch}</span></td><td><span class="lvl ${x.days < 60 ? "out" : "low"}">${x.exp} · ${x.days} days</span></td><td><b>${x.qty}</b></td>
+        <td class="mn"><b>${esc(x.phc)}</b><span>${x.dkm} km · ${esc(x.need)}</span></td>
+        <td>${!s ? `<button class="btn sm" data-x="${i}">Offer for ${rs(val)}</button>` : s === "sent" ? `<span class="muted small">${ICON.clock} Waiting for the PHC pharmacist…</span>` : `<span class="okline" style="margin:0">${ICON.check}Accepted · van pickup Tue</span>`}</td></tr>`; }).join("")}</tbody></table>`;
+    $$("#expList [data-x]").forEach(b => b.onclick = () => { const i = +b.dataset.x; expSt[i] = "sent"; expiry(); toast(`${ICON.check} Offered to ${esc(exp[i].phc)} through DawaSetu Grid.`, "ok");
+      setTimeout(() => { expSt[i] = "ok"; expiry(); toast(`${ICON.check} ${esc(exp[i].phc)} accepted. The district van collects it on Tuesday's route.`, "ok"); }, 3500); });
   }
 
   function stock() {
