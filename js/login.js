@@ -59,7 +59,7 @@
     background:linear-gradient(140deg,rgba(244,163,64,.8),transparent 35%,transparent 65%,rgba(127,209,185,.7));
     -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
   #dsLogin .Lcard h2{margin:0;font:700 26px SG,Inter,sans-serif}
-  #dsLogin .Lcard p.sub{margin:6px 0 24px;color:#B8C5DD;font-size:14px}
+  #dsLogin .Lcard p.Lsub{margin:6px 0 24px;color:#B8C5DD;font-size:14px}
   #dsLogin .Lbadge{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;
     color:#FFD08A;background:rgba(244,163,64,.12);border:1px solid rgba(244,163,64,.35);padding:6px 11px;border-radius:999px;margin-bottom:16px}
   #dsLogin .Lbadge i{width:7px;height:7px;border-radius:50%;background:#F4A340;animation:dsBlink 1.6s infinite}
@@ -87,11 +87,11 @@
   @keyframes dsShine{0%,60%{left:-60%}100%{left:130%}}
   #dsLogin .Lgo.Lok{background:linear-gradient(135deg,#5CC99B,#2FA37A);color:#fff;box-shadow:0 12px 30px rgba(47,163,122,.4)}
   #dsLogin .Lgo .Lspin{display:none;width:20px;height:20px;border:2.5px solid rgba(10,31,68,.3);border-top-color:#0A1F44;border-radius:50%;animation:dsRot .7s linear infinite;margin:0 auto}
-  #dsLogin .Lgo.busy .Ltxt{display:none}#dsLogin .Lgo.busy .Lspin{display:block}
+  #dsLogin .Lgo.Lbusy .Ltxt{display:none}#dsLogin .Lgo.Lbusy .Lspin{display:block}
   @keyframes dsRot{to{transform:rotate(360deg)}}
   #dsLogin .Lerr{min-height:20px;margin:-4px 0 10px;color:#FF9A9D;font-size:13px;font-weight:500;opacity:0;transition:opacity .2s}
   #dsLogin .Lerr.Lon{opacity:1}
-  #dsLogin .Lcard.shake{animation:dsShake .45s}
+  #dsLogin .Lcard.Lshake{animation:dsShake .45s}
   @keyframes dsShake{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
   #dsLogin .Lhint{margin-top:18px;padding-top:16px;border-top:1px dashed rgba(255,255,255,.15);font-size:12.5px;color:#9FB0CC;display:flex;justify-content:space-between;align-items:center;gap:10px}
   #dsLogin .Lhint button{border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#E6ECF7;border-radius:10px;padding:7px 11px;font:600 12px Inter,sans-serif;cursor:pointer}
