@@ -1,8 +1,8 @@
-# DawaSetu · दवा सेतु
+# Nuvassa · नुवासा
 
 **No patient turned away while medicine sits next door.**
 
-DawaSetu predicts medicine stock-outs at Primary Health Centres (PHCs) and moves spare stock between nearby centres before buying more. Built for the IIM Mumbai Buildathon, 6 December 2026.
+Nuvassa predicts medicine stock-outs at Primary Health Centres (PHCs) and moves spare stock between nearby centres before buying more. Built for the IIM Mumbai Buildathon, 6 December 2026.
 
 - **Live app:** https://kartikeyasolanki.github.io/dawasetu/ (laptop command centre; on a phone it opens the pharmacist app, which can be added to the home screen and works offline)
 - **Showcase (laptop + iPhone side by side, live sync):** https://kartikeyasolanki.github.io/dawasetu/showcase.html
@@ -14,7 +14,7 @@ DawaSetu predicts medicine stock-outs at Primary Health Centres (PHCs) and moves
 4. Orders new stock only for the gap sharing can't cover, and plans van routes from the District Drug Store.
 5. Simulates the next 14 days with and without the plan: patients turned away, families' out-of-pocket spend, medicine wasted.
 
-Also: ASHA outbreak reports, monsoon cut-off planning, QR scan-to-update stock, SMS fallback, voice alerts in Hindi and Marathi, tamper-evident audit trail, e-Aushadhi integration sandbox, ROI calculator and an "Ask DawaSetu" assistant.
+Also: ASHA outbreak reports, monsoon cut-off planning, QR scan-to-update stock, SMS fallback, voice alerts in Hindi and Marathi, tamper-evident audit trail, e-Aushadhi integration sandbox, ROI calculator and an "Ask Nuvassa" assistant.
 
 ## Data
 Palghar district, Maharashtra: the 46 PHC names and talukas are real (Maharashtra Public Health Department list); state and district boundaries are official. **Stock, usage, prices and PHC positions are synthetic or approximate demo data.**
@@ -22,8 +22,8 @@ Palghar district, Maharashtra: the 46 PHC names and talukas are real (Maharashtr
 ## Layout
 - `/` the web app (plain HTML, CSS and JavaScript, no build step)
 - `source/engine/` Python that generates the demo data, learns seasonality and runs the backtest
-- `source/worker/` the Cloudflare Worker that calls Claude for "Ask DawaSetu"; the API key is a Cloudflare secret and is never in this repository
+- `source/worker/` the Cloudflare Worker that calls Claude for "Ask Nuvassa"; the API key is a Cloudflare secret and is never in this repository
 - `print/box-labels.pdf` QR labels for the scan demo
 
 ## Team
-**Kartikeya Solanki** (Team Lead) · Hrishikesh Shashikant Deshmukh · Keerthivasan J · IIM Mumbai
+**Kartikeya Solanki** (Founder and CEO) · Hrishikesh Shashikant Deshmukh (Co-founder, Chief of Partnerships and Government Affairs) · Keerthivasan J (Co-founder, COO) · IIM Mumbai

@@ -1,4 +1,4 @@
-/* DawaSetu on WhatsApp: a scripted demo of the WhatsApp Business bot, on the same synthetic data and reservation store as the app. */
+/* Nuvassa on WhatsApp: a scripted demo of the WhatsApp Business bot, on the same synthetic data and reservation store as the app. */
 (function () {
   const D = window.DSP, S = window.DSPS, { $, esc, km, med, ph, level, rs } = S;
   const chat = $("#chat"), quick = $("#quick");
@@ -79,7 +79,7 @@
     return say(L(`I didn't find a medicine in that. Try a generic name like <b>metformin</b>, or a need like <b>fever</b>, <b>sugar</b>, <b>BP</b>. Type <b>SOS</b> for an emergency.`, `दवा का नाम नहीं मिला। जैसे <b>बुखार</b>, <b>शुगर</b>, <b>बीपी</b> लिखें। आपातकाल के लिए <b>SOS</b>।`));
   }
   function greet() {
-    return say(`Namaste 🙏 I'm <b>DawaSetu</b>.\nTell me a medicine and your area, and I'll find a verified pharmacy that has it right now.\n\n• <i>insulin Powai</i>\n• <i>मुझे बुखार की दवा चाहिए, अंधेरी</i>\n• 📷 send a prescription photo\n• <b>SOS</b> for an emergency`, 500);
+    return say(`Namaste 🙏 I'm <b>Nuvassa</b>.\nTell me a medicine and your area, and I'll find a verified pharmacy that has it right now.\n\n• <i>insulin Powai</i>\n• <i>मुझे बुखार की दवा चाहिए, अंधेरी</i>\n• 📷 send a prescription photo\n• <b>SOS</b> for an emergency`, 500);
   }
 
   // pharmacy accepted or declined in the Partner portal -> message here

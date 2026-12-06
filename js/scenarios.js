@@ -1,4 +1,4 @@
-/* DawaSetu demo scenarios: every situation the system handles. All numbers synthetic. */
+/* Nuvassa demo scenarios: every situation the system handles. All numbers synthetic. */
 (function (root) {
   function talukaIds(data, talukas) { return data.phcs.filter(p => talukas.includes(p.taluka)).map(p => p.id); }
   function medIdx(data, names) { return names.map(n => data.meds.findIndex(m => m.name.startsWith(n))); }
@@ -28,7 +28,7 @@
           return stock;
         } },
       { id: "shortage", icon: "📉", title: "District-wide shortage", date: data.today, month: 11, monsoon: false,
-        story: "The state supply of Amoxicillin and Paracetamol was delayed. Sharing covers part of the gap; DawaSetu orders only the rest.",
+        story: "The state supply of Amoxicillin and Paracetamol was delayed. Sharing covers part of the gap; Nuvassa orders only the rest.",
         multipliers: [],
         stockAdjust: function (stock) {
           const ix = medIdx(data, ["Amoxicillin", "Paracetamol"]);

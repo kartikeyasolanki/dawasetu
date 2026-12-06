@@ -1,4 +1,4 @@
-/* DawaSetu core: shared state, sync between the laptop and phone views, audit trail, map and chart helpers. */
+/* Nuvassa core: shared state, sync between the laptop and phone views, audit trail, map and chart helpers. */
 (function () {
   "use strict";
   const D = window.DS_DATA, G = window.DS_GEO;

@@ -1,4 +1,4 @@
-# DawaSetu Public demo (with DawaSetu Partner)
+# Nuvassa Public demo (with Nuvassa Partner)
 
 **Open `index.html` in Chrome** (double-click). The map needs internet; everything else works offline.
 
@@ -7,7 +7,7 @@ Three views, switch with the tabs at the top:
 | View | Address | What it shows |
 |---|---|---|
 | Citizen app | `index.html?view=citizen` | Medicine search, Powai/Andheri East map of verified pharmacies with In stock / Low / Out, verified badge, Jan Aushadhi price comparison, emergency banner (try "adrenaline"), mock ABHA sign-in with DPDP consent, reservation with pickup code |
-| DawaSetu Partner | `index.html?view=partner` | Pharmacy dashboard: incoming reservations (Accept / Can't fulfil / Collected), one-tap stock status, "Mark all checked", verification checklist (licence, HPR, HFR, GST, visit), plan, local demand |
+| Nuvassa Partner | `index.html?view=partner` | Pharmacy dashboard: incoming reservations (Accept / Can't fulfil / Collected), one-tap stock status, "Mark all checked", verification checklist (licence, HPR, HFR, GST, visit), plan, local demand |
 | Side by side | `index.html?view=showcase` | Phone and pharmacy dashboard together, synced live. Best for pitching |
 
 **Demo script (2 minutes, side by side):**

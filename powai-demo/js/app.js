@@ -1,4 +1,4 @@
-/* DawaSetu Public + DawaSetu Partner demo. Plain JavaScript, no build step. All data synthetic (see data.js). */
+/* Nuvassa Public + Nuvassa Partner demo. Plain JavaScript, no build step. All data synthetic (see data.js). */
 (function () {
   const { HOME, MEDS, PHARMACIES, JAK, STOCK, DEMO_CITIZEN } = window.DSP_DATA;
   const Q = new URLSearchParams(location.search);
@@ -51,7 +51,7 @@
   const COL = { in: "#2FA37A", low: "#E9A800", out: "#E5484D", stale: "#8A97AD", none: "#0E8F7E" };
   const statusFor = (pid, mid) => (isStale(pid) ? "stale" : stockOf(pid, mid).s);
   const tag = (s) => `<span class="tag ${s}"><span class="d"></span>${LBL[s]}</span>`;
-  const badge = () => `<img src="img/verified-badge.svg" alt="Verified" title="DawaSetu Verified: drug licence checked, registered pharmacist (HPR) on duty, shop visited">`;
+  const badge = () => `<img src="img/verified-badge.svg" alt="Verified" title="Nuvassa Verified: drug licence checked, registered pharmacist (HPR) on duty, shop visited">`;
 
   /* ---------------- Shell ---------------- */
   const ICON = {
@@ -59,13 +59,13 @@
     pin: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>',
   };
   function topbar() {
-    const logo = VIEW === "partner" ? "img/dawasetu-partner.svg" : "img/dawasetu-public.svg";
+    const logo = VIEW === "partner" ? "img/nuvassa-partner.svg" : "img/nuvassa-public.svg";
     const u = S.user;
     return `<header class="top">
-      <img class="logo" src="${logo}" alt="DawaSetu">
+      <img class="logo" src="${logo}" alt="Nuvassa">
       ${EMBED || INFRAME ? "" : `<nav class="tabs">
         <button data-go="citizen" class="${VIEW === "citizen" ? "on" : ""}"><span class="dot" style="background:var(--teal)"></span>Citizen app</button>
-        <button data-go="partner" class="${VIEW === "partner" ? "on" : ""}"><span class="dot" style="background:var(--clay)"></span>DawaSetu Partner</button>
+        <button data-go="partner" class="${VIEW === "partner" ? "on" : ""}"><span class="dot" style="background:var(--clay)"></span>Nuvassa Partner</button>
         <button data-go="showcase" class="${VIEW === "showcase" ? "on" : ""}"><span class="dot" style="background:var(--navy)"></span>Side by side</button>
       </nav>`}
       <div class="sp"></div>
@@ -95,7 +95,7 @@
       <section class="side">
         <div class="hero">
           <h1>Find your medicine before you leave home</h1>
-          <p>Live stock at pharmacies DawaSetu has checked and signed up.</p>
+          <p>Live stock at pharmacies Nuvassa has checked and signed up.</p>
           <div class="search">${ICON.search}
             <input id="q" autocomplete="off" placeholder="Search a medicine, e.g. Dolo 650, ORS, inhaler" aria-label="Search medicine">
             <button class="clr hidden" id="clr" aria-label="Clear">×</button>
@@ -177,8 +177,8 @@
         <div class="summary"><span><b style="color:var(--text)">${nIn}</b> of ${rows.length} nearby pharmacies have it</span><span class="sp"></span>
           <select id="sort"><option value="near" ${sortBy === "near" ? "selected" : ""}>Nearest first</option><option value="stock" ${sortBy === "stock" ? "selected" : ""}>Best stock first</option></select></div>
         ${rows.map(({ p, s, d }) => phRow(p, d, s)).join("")}
-        ${JAK.map((j) => `<div class="ph" style="cursor:default;border-style:dashed"><div><div class="nm">${esc(j.name)}</div><div class="sub">Government generic store · ${esc(j.hours)} · not a DawaSetu partner yet, call to check</div></div><div class="rt"><div class="km">${km(HOME, j).toFixed(1)} km</div></div></div>`).join("")}
-        <div class="faint" style="font-size:12px;margin:12px 8px">Stock is what each pharmacy last told DawaSetu. Pharmacies that haven't updated in 24 hours are shown as "Not updated today". Synthetic demo data.</div>`;
+        ${JAK.map((j) => `<div class="ph" style="cursor:default;border-style:dashed"><div><div class="nm">${esc(j.name)}</div><div class="sub">Government generic store · ${esc(j.hours)} · not a Nuvassa partner yet, call to check</div></div><div class="rt"><div class="km">${km(HOME, j).toFixed(1)} km</div></div></div>`).join("")}
+        <div class="faint" style="font-size:12px;margin:12px 8px">Stock is what each pharmacy last told Nuvassa. Pharmacies that haven't updated in 24 hours are shown as "Not updated today". Synthetic demo data.</div>`;
       const so = $("#sort"); if (so) so.onchange = () => { sortBy = so.value; renderList(); };
     }
     L.querySelectorAll("[data-ph]").forEach((el) => (el.onclick = (e) => {
@@ -210,7 +210,7 @@
     L.marker([HOME.lat, HOME.lng], { icon: L.divIcon({ className: "", html: '<div class="homepin"></div>', iconSize: [18, 18], iconAnchor: [9, 9] }) })
       .addTo(map).bindTooltip("You · " + HOME.name, { direction: "top", offset: [0, -10] });
     JAK.forEach((j) => L.marker([j.lat, j.lng], { icon: L.divIcon({ className: "", html: '<div class="jakpin">JA</div>', iconSize: [26, 26], iconAnchor: [13, 13] }) })
-      .addTo(map).bindPopup(`<div class="pop"><h4>${esc(j.name)}</h4><div class="muted">Government generic medicine store · ${esc(j.hours)}</div><div class="r"><span>Not a DawaSetu partner yet</span></div></div>`));
+      .addTo(map).bindPopup(`<div class="pop"><h4>${esc(j.name)}</h4><div class="muted">Government generic medicine store · ${esc(j.hours)}</div><div class="r"><span>Not a Nuvassa partner yet</span></div></div>`));
     layer = L.layerGroup().addTo(map);
     map.fitBounds(L.latLngBounds(PHARMACIES.map((p) => [p.lat, p.lng]).concat([[HOME.lat, HOME.lng]])).pad(0.05));
   }
@@ -218,7 +218,7 @@
     const lg = $("#legend");
     if (lg) lg.innerHTML = selMed
       ? `<span><i style="background:${COL.in}"></i>In stock</span><span><i style="background:${COL.low}"></i>Low</span><span><i style="background:${COL.out}"></i>Out</span><span><i style="background:${COL.stale}"></i>Not updated today</span><span><i style="background:var(--navy)"></i>You</span>`
-      : `<span><i style="background:${COL.none}"></i>DawaSetu Verified pharmacy</span><span><i style="background:#fff;border:2px solid var(--saffron-d);border-radius:3px"></i>Jan Aushadhi</span><span><i style="background:var(--navy)"></i>You</span>`;
+      : `<span><i style="background:${COL.none}"></i>Nuvassa Verified pharmacy</span><span><i style="background:#fff;border:2px solid var(--saffron-d);border-radius:3px"></i>Jan Aushadhi</span><span><i style="background:var(--navy)"></i>You</span>`;
     if (!map) return;
     layer.clearLayers(); markers = {};
     const pts = [];
@@ -315,13 +315,13 @@
       ins.forEach((i, k) => { i.oninput = () => { i.value = i.value.replace(/\D/g, ""); if (i.value && ins[k + 1]) ins[k + 1].focus(); chk(); }; i.onkeydown = (e) => { if (e.key === "Backspace" && !i.value && ins[k - 1]) ins[k - 1].focus(); }; });
       ins[0].focus();
       $("#fill", w).onclick = (e) => { e.preventDefault(); "123456".split("").forEach((d, k) => (ins[k].value = d)); chk(); };
-      ver.onclick = () => m.set("Allow DawaSetu to use your details?", `
+      ver.onclick = () => m.set("Allow Nuvassa to use your details?", `
         <div class="consent">
           <div class="ci"><span>🎯</span><div><b>Purpose</b>Reserve medicines at partner pharmacies and keep your reservation history</div></div>
-          <div class="ci"><span>👤</span><div><b>Shared with DawaSetu</b>Name, ABHA address, year of birth, masked mobile number</div></div>
+          <div class="ci"><span>👤</span><div><b>Shared with Nuvassa</b>Name, ABHA address, year of birth, masked mobile number</div></div>
           <div class="ci"><span>🚫</span><div><b>Not shared</b>Health records, prescriptions, diagnoses, Aadhaar number</div></div>
           <div class="ci"><span>⏳</span><div><b>Valid for</b>6 months, or until you withdraw it (Profile → Withdraw consent)</div></div>
-          <div class="ci"><span>🏢</span><div><b>Data fiduciary</b>DawaSetu (demo). Grievance officer: grievance@dawasetu.example</div></div>
+          <div class="ci"><span>🏢</span><div><b>Data fiduciary</b>Nuvassa (demo). Grievance officer: grievance@nuvassa.example</div></div>
         </div>
         <label class="check"><input type="checkbox" id="ok"> I give consent for this purpose under the Digital Personal Data Protection Act, 2023. I can withdraw it at any time.</label>
         <button class="btn pri full" id="allow" disabled>Allow and continue</button>
@@ -339,12 +339,12 @@
   function profile() {
     const u = S.user; if (!u) return;
     const mine = S.reservations.filter((r) => r.abha === u.abha).sort((a, b) => b.ts - a.ts);
-    modal("My DawaSetu", `
+    modal("My Nuvassa", `
       <div class="abha-h"><div class="lg">${esc(u.name[0])}</div><div><b>${esc(u.name)}</b><small>ABHA ${esc(u.abha)} · ${esc(u.address)}</small><small>Consent given ${ago(u.consentAt)}, valid 6 months</small></div></div>
       <b style="display:block;margin:6px 0 8px">My reservations</b>
       ${mine.length ? mine.map(resCard).join("") : `<div class="muted" style="margin-bottom:10px">No reservations yet.</div>`}
       <button class="btn sec full" id="wd">Withdraw consent and sign out</button>`, (w, close) => {
-      $("#wd", w).onclick = () => { S.user = null; save(); close(); toast("Consent withdrawn. Your details are deleted from DawaSetu (demo)."); rerender(); };
+      $("#wd", w).onclick = () => { S.user = null; save(); close(); toast("Consent withdrawn. Your details are deleted from Nuvassa (demo)."); rerender(); };
       w.querySelectorAll("[data-na]").forEach((b) => (b.onclick = () => { markNA(b.dataset.na); close(); profile(); }));
     });
   }
@@ -373,7 +373,7 @@
       <div class="res"><div class="t"><span>${esc(p.name)} ${badge().replace("<img", '<img style="width:16px;vertical-align:-3px"')}</span><span class="faint" style="font-weight:500">${dist(p).toFixed(1)} km</span></div><div class="s">${esc(p.area)} · ${esc(p.hours)}</div></div>
       <div class="field"><label>Quantity</label><div class="qty"><button id="mi">−</button><span class="v" id="qv">${qty}</span><button id="pl">+</button><span class="muted" style="font-size:13px">${m.form.split("·")[1] ? esc(m.form.split("·")[1].trim()) + " each" : ""}</span></div></div>
       ${m.rx ? `<div class="hint">℞ Bring your prescription. The pharmacist must check it before selling.</div>` : ""}
-      <div class="hint">The pharmacy holds it for <b>2 hours</b> once it accepts. You pay at the counter. DawaSetu never charges you.</div>
+      <div class="hint">The pharmacy holds it for <b>2 hours</b> once it accepts. You pay at the counter. Nuvassa never charges you.</div>
       <button class="btn pri full" id="go">Reserve</button>`;
     const mm = modal("Reserve for pickup", body(), mount);
     function mount(w) {
@@ -394,7 +394,7 @@
       mm.set(done ? (r.status === "accepted" ? "Ready for pickup" : "Reservation update") : "Reservation sent", `
         <div class="ticket"><div class="faint" style="font-size:12px;letter-spacing:.1em;text-transform:uppercase">Show this code at the counter</div><div class="code">${r.code}</div>
           <div class="status-line">${r.status === "pending" ? `<span class="spin"></span> Waiting for ${esc(p.name)} to accept` : r.status === "accepted" ? `✅ Accepted · held until ${new Date((r.acceptedAt || Date.now()) + 2 * 3600e3).toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit" })}` : r.status === "declined" ? `❌ ${esc(p.name)} can't fulfil it` : "Collected. Get well soon!"}</div></div>
-        ${r.status === "pending" ? `<div class="hint">Pharmacies accept within 15 minutes, or we cancel and suggest another one. ${partnerAlive() ? "Open the DawaSetu Partner screen to accept it." : "(Demo: it will be accepted automatically in a few seconds.)"}</div>` : ""}
+        ${r.status === "pending" ? `<div class="hint">Pharmacies accept within 15 minutes, or we cancel and suggest another one. ${partnerAlive() ? "Open the Nuvassa Partner screen to accept it." : "(Demo: it will be accepted automatically in a few seconds.)"}</div>` : ""}
         ${r.status === "declined" ? `<button class="btn pri full" id="other">See other pharmacies</button>` : ""}
         ${r.status === "accepted" ? `<a class="btn sec full" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}">Directions</a>` : ""}
         <button class="btn sec full" data-call="${p.id}">📞 Call ${esc(p.name)}</button>
@@ -432,7 +432,7 @@
       </div>
       <div class="kpis">
         <div class="kpi"><div class="l">People who searched near you today</div><div class="v num">${searches}</div><div class="d up">▲ 18% vs last week</div></div>
-        <div class="kpi"><div class="l">Reservations today</div><div class="v num">${mine.length + 6}</div><div class="d ${pend.length ? "dn" : "up"}">${pend.length ? pend.length + " waiting for you" : "All handled"} · ${((S.calls || {})[p.id] || 0) + 4} calls via DawaSetu</div></div>
+        <div class="kpi"><div class="l">Reservations today</div><div class="v num">${mine.length + 6}</div><div class="d ${pend.length ? "dn" : "up"}">${pend.length ? pend.length + " waiting for you" : "All handled"} · ${((S.calls || {})[p.id] || 0) + 4} calls via Nuvassa</div></div>
         <div class="kpi"><div class="l">Fulfilment rate (30 days)</div><div class="v num">${Math.max(80, 96 - (S.strikes[p.id] || 0) * 4)}%</div><div class="d ${S.strikes[p.id] ? "dn" : "up"}">${S.strikes[p.id] ? S.strikes[p.id] + " strike" + (S.strikes[p.id] > 1 ? "s" : "") + " this month" : "No strikes this month"}</div></div>
         <div class="kpi"><div class="l">Stock last checked</div><div class="v num" style="font-size:24px;margin-top:8px">${fr < 1 ? "Just now" : ago(lu)}</div><div class="d"><button class="btn pri sm" id="allok" style="margin-top:6px">Mark all checked now</button></div></div>
       </div>
@@ -442,7 +442,7 @@
             <div class="cb queue">${mine.length ? mine.map((r) => qRow(r)).join("") : `<div class="empty" style="padding:24px"><div class="big">No reservations yet</div>Reserve a medicine from this pharmacy in the citizen app and it appears here instantly.</div>`}
               ${[["Rahul M.", "Paracetamol 650 mg × 2", "collected", 95], ["Fatima S.", "ORS (WHO formula) × 4", "collected", 140], ["Joseph D.", "Metformin 500 mg × 1", "collected", 210]].map(([n, t, s, mins]) => `<div class="q"><span class="av">${n[0]}</span><div><div class="t">${t}</div><div class="s">${n} · ${mins} min ago · walk-in collected</div></div><span class="tag stale">Collected</span></div>`).join("")}
             </div></div>
-          <div class="card"><div class="ch"><h3>Stock on DawaSetu</h3><span class="tag in">${counts.in} in</span><span class="tag low">${counts.low} low</span><span class="tag out">${counts.out} out</span></div>
+          <div class="card"><div class="ch"><h3>Stock on Nuvassa</h3><span class="tag in">${counts.in} in</span><span class="tag low">${counts.low} low</span><span class="tag out">${counts.out} out</span></div>
             <div class="cb"><input id="flt" placeholder="Filter medicines" value="${esc(filter)}" style="width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin-bottom:8px">
               <div class="stkwrap"><table class="stk"><thead><tr><th>Medicine</th><th>Status shown to citizens</th><th>Updated</th></tr></thead><tbody>
               ${MEDS.filter((m) => !filter || m.name.toLowerCase().includes(filter.toLowerCase())).map((m) => { const s = stockOf(p.id, m.id); return `<tr><td><b>${esc(m.name)}</b>${m.rx ? ' <span class="faint">℞</span>' : ""}</td><td><div class="tg">${["in", "low", "out"].map((k) => `<button class="${k} ${s.s === k ? "on" : ""}" data-set="${m.id}" data-k="${k}">${k === "in" ? "In" : k === "low" ? "Low" : "Out"}</button>`).join("")}</div></td><td class="faint" style="font-size:12px">${ago(s.ts)}</td></tr>`; }).join("")}
@@ -451,11 +451,11 @@
             </div></div>
         </div>
         <div style="display:grid;gap:18px">
-          <div class="card"><div class="ch"><h3>DawaSetu Verified</h3>${badge().replace("<img", '<img style="width:22px"')}</div><div class="cb vet">
-            ${[["Retail drug licence (Form 20/21)", p.licence + " · valid to 2029"], ["Registered pharmacist on duty", p.pharmacist + " · HPR " + p.hpr + " (mock)"], ["Facility on Health Facility Registry", "HFR " + p.hfr + " (mock)"], ["GST registration", p.gst], ["Shop visit and photos", "Visited " + p.verifiedOn + " by DawaSetu"], ["Partner agreement signed", "Stock accuracy, 15-minute reservation response, MRP pricing"]].map(([a, b]) => `<div class="vi"><span class="ok">✓</span><div>${a}<small>${esc(b)}</small></div></div>`).join("")}
+          <div class="card"><div class="ch"><h3>Nuvassa Verified</h3>${badge().replace("<img", '<img style="width:22px"')}</div><div class="cb vet">
+            ${[["Retail drug licence (Form 20/21)", p.licence + " · valid to 2029"], ["Registered pharmacist on duty", p.pharmacist + " · HPR " + p.hpr + " (mock)"], ["Facility on Health Facility Registry", "HFR " + p.hfr + " (mock)"], ["GST registration", p.gst], ["Shop visit and photos", "Visited " + p.verifiedOn + " by Nuvassa"], ["Partner agreement signed", "Stock accuracy, 15-minute reservation response, MRP pricing"]].map(([a, b]) => `<div class="vi"><span class="ok">✓</span><div>${a}<small>${esc(b)}</small></div></div>`).join("")}
           </div></div>
-          <div class="plan"><div style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.7">Your plan</div><div class="pn">DawaSetu Partner <b>${p.plan}</b></div>
-            <ul><li>Listed on DawaSetu Public with the Verified badge</li><li>Reservations and local demand insights</li><li>${p.plan === "Starter" ? "Upgrade to Growth for billing-software sync" : "Billing-software sync and priority support"}</li></ul></div>
+          <div class="plan"><div style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.7">Your plan</div><div class="pn">Nuvassa Partner <b>${p.plan}</b></div>
+            <ul><li>Listed on Nuvassa Public with the Verified badge</li><li>Reservations and local demand insights</li><li>${p.plan === "Starter" ? "Upgrade to Growth for billing-software sync" : "Billing-software sync and priority support"}</li></ul></div>
           <div class="card"><div class="ch"><h3>What people near you searched today</h3></div><div class="cb demand">
             ${demand.map(({ m, n }) => { const s = stockOf(p.id, m.id).s; return `<div class="dm"><span>${esc(m.name)}</span><span><b class="num">${n}</b> searches ${s === "out" ? `<span class="tag out" style="margin-left:6px">You're out</span>` : ""}</span></div>`; }).join("")}
             <div class="hint">Restock what your neighbourhood is asking for. Searches are counted anonymously.</div></div></div>
@@ -487,8 +487,8 @@
   /* ================================================================ SHOWCASE ================================================================ */
   function showcase() {
     root.innerHTML = topbar() + `<main class="showcase">
-      <div class="phone"><iframe src="?view=citizen&inframe=1${Q.get("med") ? "&med=" + encodeURIComponent(Q.get("med")) : ""}" title="DawaSetu Public on a phone"></iframe></div>
-      <div class="deskframe"><div class="bar2"><i></i><i></i><i></i><span style="margin-left:8px">DawaSetu Partner · pharmacy dashboard</span></div><iframe src="?view=partner&embed=1" title="DawaSetu Partner"></iframe></div>
+      <div class="phone"><iframe src="?view=citizen&inframe=1${Q.get("med") ? "&med=" + encodeURIComponent(Q.get("med")) : ""}" title="Nuvassa Public on a phone"></iframe></div>
+      <div class="deskframe"><div class="bar2"><i></i><i></i><i></i><span style="margin-left:8px">Nuvassa Partner · pharmacy dashboard</span></div><iframe src="?view=partner&embed=1" title="Nuvassa Partner"></iframe></div>
     </main>`;
     bindTop();
   }
@@ -501,7 +501,7 @@
       renderList(); renderMap();
     }
   }
-  document.title = VIEW === "partner" ? "DawaSetu Partner · pharmacy dashboard" : VIEW === "showcase" ? "DawaSetu Public · side by side" : document.title;
+  document.title = VIEW === "partner" ? "Nuvassa Partner · pharmacy dashboard" : VIEW === "showcase" ? "Nuvassa Public · side by side" : document.title;
   if (VIEW === "partner") partner(); else if (VIEW === "showcase") showcase(); else citizen();
   setInterval(() => { if (VIEW === "partner" && !document.querySelector(".scrim") && document.activeElement?.id !== "flt") partner(); }, 30000);
 })();

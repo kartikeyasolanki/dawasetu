@@ -1,4 +1,4 @@
-/* DawaSetu HQ: the company admin console across DawaSetu Gov, DawaSetu Public (+ Partner) and DawaSetu Grid.
+/* Nuvassa HQ: the company admin console across Nuvassa Gov, Nuvassa Public (+ Partner) and Nuvassa Grid.
    Gov numbers come from the same synthetic Palghar data as the command centre; Public from the Mumbai demo data;
    live reservations come from the shared store, so actions in the app, WhatsApp bot and Partner portal show up here. */
 (function () {
@@ -13,7 +13,7 @@
     rupee: '<svg viewBox="0 0 24 24"><path d="M6 3h12M6 8h12M6 13l8.5 8M6 13h3a5 5 0 0 0 0-10"/></svg>', bolt: '<svg viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg>',
   };
 
-  // ---------- DawaSetu Gov: days of cover per PHC from the Palghar data
+  // ---------- Nuvassa Gov: days of cover per PHC from the Palghar data
   const gov = G.phcs.map(p => {
     let worst = { cover: 1e9, mi: 0 };
     G.meds.forEach((m, mi) => { const use = G.base[p.id][mi]; if (!use || use < 1) return; const qty = (G.stock[p.id][mi] || []).reduce((s, b) => s + b.qty, 0); const c = qty / use; if (c < worst.cover) worst = { cover: c, mi }; });
@@ -22,7 +22,7 @@
   const red = gov.filter(x => x.cover < 7), amber = gov.filter(x => x.cover >= 7 && x.cover < 14);
   const atRisk = gov.slice().sort((a, b) => a.cover - b.cover).slice(0, 6);
 
-  // ---------- DawaSetu Public
+  // ---------- Nuvassa Public
   const partners = D.pharmacies;
   const stale = partners.filter(p => p.updatedMin > 1440);
   const avgAcc = Math.round(partners.reduce((s, p) => s + S.accuracy(p), 0) / partners.length);
@@ -41,10 +41,10 @@
 
   // revenue model (monthly, proposed)
   const REV = [
-    ["DawaSetu Gov · district subscriptions", "1 district × ₹1,00,000 / month (proposed Palghar pilot)", 100000, "#1D3B6E"],
-    ["DawaSetu Partner · pharmacy fees", `${partners.length} partners × ₹499 (pilot months free)`, partners.length * 499, "#13A08A"],
+    ["Nuvassa Gov · district subscriptions", "1 district × ₹1,00,000 / month (proposed Palghar pilot)", 100000, "#1D3B6E"],
+    ["Nuvassa Partner · pharmacy fees", `${partners.length} partners × ₹499 (pilot months free)`, partners.length * 499, "#13A08A"],
     ["Government co-funding of partner fees", "Proposed ₹200 per partner in underserved wards", 18 * 200, "#0E7A69"],
-    ["DawaSetu Insights · shortage data licences", "2 pharma / distributor licences × ₹40,000", 80000, "#6E5BD6"],
+    ["Nuvassa Insights · shortage data licences", "2 pharma / distributor licences × ₹40,000", 80000, "#6E5BD6"],
     ["Delivery and Grid commissions", "₹5 per delivery, 2% of Grid transfers", 14500, "#F4A340"],
   ];
   const MRR = REV.reduce((s, r) => s + r[2], 0);
@@ -53,25 +53,25 @@
     const live = S.load();
     root.innerHTML = `<div class="hw">
       <aside class="hside">
-        <div class="brand"><img src="../icons/logo-mark-light.svg" alt=""><div><b>Dawa<span>Setu</span></b><small>HQ · company control centre</small></div></div>
-        <div class="who"><i>K</i><div><b>Kartikeya Solanki</b>Founder · admin</div></div>
+        <div class="brand"><img src="../icons/logo-mark-light.svg" alt=""><div><b><span class="nvlogo">n<span class="nvcap"><i></i><i></i></span>vassa</span></b><small>HQ · company control centre</small></div></div>
+        <div class="who"><i>K</i><div><b>Kartikeya Solanki</b>Founder and CEO · admin</div></div>
         <nav>
           <h6>Company</h6>
           <a href="#ov" class="on">${I.home}Overview</a>
           <a href="#live">${I.bolt}Live activity<em id="liveN">${live.filter(r => r.status === "requested").length || ""}</em></a>
           <h6>Editions</h6>
-          <a href="#gov"><span class="dot" style="background:#5B86D6"></span>DawaSetu Gov</a>
-          <a href="#pub"><span class="dot" style="background:#13A08A"></span>DawaSetu Public</a>
+          <a href="#gov"><span class="dot" style="background:#5B86D6"></span>Nuvassa Gov</a>
+          <a href="#pub"><span class="dot" style="background:#13A08A"></span>Nuvassa Public</a>
           <a href="#vet"><span class="dot" style="background:#13A08A"></span>Partner vetting<em>${applicants.length}</em></a>
           <a href="#quality"><span class="dot" style="background:#13A08A"></span>Quality and trust</a>
-          <a href="#grid"><span class="dot" style="background:#F4A340"></span>DawaSetu Grid</a>
+          <a href="#grid"><span class="dot" style="background:#F4A340"></span>Nuvassa Grid</a>
           <h6>Business</h6>
           <a href="#insights">${I.chart}Pharma insights</a>
           <a href="#rev">${I.rupee}Revenue</a>
         </nav>
       </aside>
       <main class="hmain">
-        <div class="htop" id="ov"><div><h1>Good ${new Date().getHours() < 12 ? "morning" : new Date().getHours() < 17 ? "afternoon" : "evening"}, Kartikeya</h1><p>Everything DawaSetu runs, in one place · ${new Date().toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long" })} · synthetic demo data</p></div>
+        <div class="htop" id="ov"><div><h1>Good ${new Date().getHours() < 12 ? "morning" : new Date().getHours() < 17 ? "afternoon" : "evening"}, Kartikeya</h1><p>Everything Nuvassa runs, in one place · ${new Date().toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long" })} · synthetic demo data</p></div>
           <div class="edseg" id="edseg">${[["all", "All editions"], ["gov", "Gov"], ["pub", "Public"]].map(([k, l]) => `<button data-e="${k}" class="${st.ed === k ? "on" : ""}">${l}</button>`).join("")}</div></div>
         <section class="band">
           <div class="k" data-ed="gov"><span>Gov · PHCs live (Palghar)</span><b>${G.phcs.length}</b><small>1 district · 8 talukas</small></div>
@@ -82,22 +82,22 @@
           <div class="k biz"><span>Monthly revenue (proposed model)</span><b>${rs(MRR)}</b><small>${rs(MRR * 12)} a year run-rate</small></div>
         </section>
         <section class="g3">
-          <div class="box gov" data-ed="gov" id="gov"><div class="bh"><h2>${I.gov}PHCs closest to a stock-out</h2><span class="ed">DawaSetu Gov</span></div>
+          <div class="box gov" data-ed="gov" id="gov"><div class="bh"><h2>${I.gov}PHCs closest to a stock-out</h2><span class="ed">Nuvassa Gov</span></div>
             <div class="g2" style="gap:12px"><div class="hmap gmap">${govMap()}</div>
             <table class="tbl"><thead><tr><th>PHC</th><th>Medicine</th><th>Cover</th></tr></thead><tbody>${atRisk.map(x => `<tr><td><b>${esc(x.p.name)}</b><span class="s">${esc(x.p.taluka)}</span></td><td>${esc(x.med.split(" ").slice(0, 2).join(" "))}</td><td><span class="pill ${x.cover < 7 ? "r" : x.cover < 14 ? "a" : ""}">${x.cover < 1 ? "<1 day" : Math.round(x.cover) + (Math.round(x.cover) === 1 ? " day" : " days")}</span></td></tr>`).join("")}</tbody></table></div>
             <div class="v3" style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><a class="btn navy sm" href="../index.html" target="_blank">Open Palghar command centre</a><button class="btn ghost sm" id="nudge">Nudge district pharmacist</button></div></div>
           <div class="box" id="live"><div class="bh"><h2>${I.bolt}Live activity</h2><span class="muted">From the app, WhatsApp and Partner portal</span></div><div class="feed" id="feed"></div></div>
         </section>
         <section class="g2">
-          <div class="box pub" data-ed="pub" id="pub"><div class="bh"><h2>${I.store}Partners across Mumbai</h2><span class="ed pub">DawaSetu Public</span></div>
+          <div class="box pub" data-ed="pub" id="pub"><div class="bh"><h2>${I.store}Partners across Mumbai</h2><span class="ed pub">Nuvassa Public</span></div>
             <div class="hmap">${S.mapSVG({ lat: 19.09, lon: 72.87 }, 13, partners.map(p => ({ id: p.id, lat: p.lat, lon: p.lon, cls: p.updatedMin > 1440 ? "stale" : st.susp[p.id] ? "out" : p.janAushadhi ? "ja" : "in" })), { w: 600, h: 300 })}</div>
             <div class="legend"><span><i class="lg in"></i>Live partner</span><span><i class="lg ja"></i>Jan Aushadhi</span><span><i class="lg stale"></i>Stale stock</span><span><i class="lg out"></i>Badge suspended</span></div>
             <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><a class="btn sm" href="../public/" target="_blank">Citizen app</a><a class="btn ghost sm" href="../public/partner.html" target="_blank">Partner portal</a><a class="btn ghost sm" href="../public/whatsapp.html" target="_blank">WhatsApp bot</a></div></div>
-          <div class="box pub" data-ed="pub" id="vet"><div class="bh"><h2>${I.check}Partner vetting queue</h2><span class="ed pub">DawaSetu Partner</span></div><div id="vq"></div></div>
+          <div class="box pub" data-ed="pub" id="vet"><div class="bh"><h2>${I.check}Partner vetting queue</h2><span class="ed pub">Nuvassa Partner</span></div><div id="vq"></div></div>
         </section>
         <section class="g2">
           <div class="box pub" data-ed="pub" id="quality"><div class="bh"><h2>${I.shield}Quality and trust</h2><span class="muted">Lowest stock accuracy first · rule: 3 confirmed wrong-stock reports in a month suspends the badge</span></div><div id="qt"></div></div>
-          <div class="box grd" id="grid"><div class="bh"><h2>${I.grid}DawaSetu Grid: private stock to government gaps</h2><span class="ed grd">Grid preview</span></div>
+          <div class="box grd" id="grid"><div class="bh"><h2>${I.grid}Nuvassa Grid: private stock to government gaps</h2><span class="ed grd">Grid preview</span></div>
             <table class="tbl"><thead><tr><th>From partner</th><th>To government centre</th><th>Medicine</th><th>Status</th></tr></thead><tbody>
               <tr><td><b>${esc(ph(D.demoPharmacy).name)}</b><span class="s">Powai · near expiry, 72 days</span></td><td><b>MCGM UHC Chandivali</b><span class="s">runs out in 5 days</span></td><td>Amoxicillin 500 mg × 12</td><td><span class="pill">Van pickup Tue</span></td></tr>
               <tr><td><b>Jan Aushadhi Kendra, LBS Marg</b><span class="s">Kurla</span></td><td><b>MCGM Dispensary, Saki Naka</b><span class="s">diarrhoea cluster</span></td><td>ORS × 40</td><td><span class="pill a">Awaiting PHC</span></td></tr>
@@ -106,12 +106,12 @@
             <div class="note2">Grid needs a rate contract with each district or municipal body, the slow government step. Until then it runs as a pilot with near-expiry stock only, where both sides clearly win.</div></div>
         </section>
         <section class="g2">
-          <div class="box biz" id="insights"><div class="bh"><h2>${I.chart}DawaSetu Insights: unmet demand by area</h2><span class="ed biz">Data product</span></div>
+          <div class="box biz" id="insights"><div class="bh"><h2>${I.chart}Nuvassa Insights: unmet demand by area</h2><span class="ed biz">Data product</span></div>
             <table class="heat"><thead><tr><th></th>${HA.map(a => `<th>${esc(D.towns.find(t => t.id === a).name.split(" ")[0])}</th>`).join("")}</tr></thead><tbody>
               ${HM.map(mid => `<tr><th>${esc(med(mid).name.split(" ").slice(0, 2).join(" "))}</th>${HA.map(a => { const v = Math.min(99, unmet(mid, a)); return `<td style="background:${heat(v)};color:${v > 60 ? "#fff" : "#3A2104"}">${v}%</td>`; }).join("")}</tr>`).join("")}
             </tbody></table>
             <div class="legendh">Share of searches with no stock within 3 km<i></i>more unmet</div>
-            <div class="note2">Sold to pharma companies and distributors as aggregated, area-level signals only: no names, phone numbers or ABHA data ever leave DawaSetu (DPDP Act 2023). This tells a distributor where to send stock this week.</div>
+            <div class="note2">Sold to pharma companies and distributors as aggregated, area-level signals only: no names, phone numbers or ABHA data ever leave Nuvassa (DPDP Act 2023). This tells a distributor where to send stock this week.</div>
             <div style="margin-top:10px"><button class="btn vi sm" id="csv">Export anonymised CSV</button></div></div>
           <div class="box biz" id="rev"><div class="bh"><h2>${I.rupee}Revenue by edition (proposed, monthly)</h2><span class="ed biz">Business</span></div>
             <div class="rev">${REV.map(r => `<div class="rv"><span><b>${esc(r[0])}</b><span class="s muted" style="display:block;font-size:11.5px">${esc(r[1])}</span></span><span class="tr"><i style="width:${(r[2] / REV[0][2] * 100).toFixed(0)}%;background:${r[3]}"></i></span><b>${rs(r[2])}</b></div>`).join("")}</div>
@@ -142,7 +142,7 @@
       return `<div class="vq ${s ? "done" : ""}"><div class="v1"><div><h3>${esc(a.name)}</h3><p>${esc(a.area)} · licence ${esc(a.lic)} · ABDM ${esc(a.hfr)} · stock via ${esc(a.sync)}</p></div>${s ? `<span class="pill ${s === "ok" ? "" : "r"}">${s === "ok" ? "Approved · live" : "Rejected"}</span>` : `<span class="pill ${ready ? "" : "a"}">${ready ? "Ready" : a.checks.filter(Boolean).length + " of 4 checks"}</span>`}</div>
         <div class="checks">${CHK.map((c, i) => `<span class="${a.checks[i] ? "" : "no"}">${c}</span>`).join("")}</div>
         ${s ? "" : `<div class="v3">${ready ? `<button class="btn sm" data-ok="${a.id}">${ICON.check}Approve and go live</button>` : `<button class="btn ghost sm" data-visit="${a.id}">Schedule shop visit</button>`}<button class="btn red sm" data-no="${a.id}">Reject</button></div>`}</div>`; }).join("");
-    $$("[data-ok]").forEach(b => b.onclick = () => { st.vet[b.dataset.ok] = "ok"; vetting(); addEv("pub", `${esc(applicants.find(a => a.id === b.dataset.ok).name)} approved and live on DawaSetu Public`); toast(`${ICON.check} Approved. The partner now appears to citizens nearby.`, "ok"); });
+    $$("[data-ok]").forEach(b => b.onclick = () => { st.vet[b.dataset.ok] = "ok"; vetting(); addEv("pub", `${esc(applicants.find(a => a.id === b.dataset.ok).name)} approved and live on Nuvassa Public`); toast(`${ICON.check} Approved. The partner now appears to citizens nearby.`, "ok"); });
     $$("[data-no]").forEach(b => b.onclick = () => { st.vet[b.dataset.no] = "no"; vetting(); toast("Rejected. They can reapply after fixing the gaps."); });
     $$("[data-visit]").forEach(b => b.onclick = () => toast(`${ICON.clock} Shop visit booked for Tuesday 11 AM with the ops team.`, "ok"));
   }
@@ -179,7 +179,7 @@
     const rows = [["area", "medicine", "unmet_search_share_pct", "week"]];
     HM.forEach(mid => HA.forEach(a => rows.push([D.towns.find(t => t.id === a).name, med(mid).name, Math.min(99, unmet(mid, a)), "2026-W49"])));
     const blob = new Blob([rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n")], { type: "text/csv" });
-    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "dawasetu-insights-mumbai-2026-W49.csv"; document.body.appendChild(a); a.click(); a.remove();
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "nuvassa-insights-mumbai-2026-W49.csv"; document.body.appendChild(a); a.click(); a.remove();
     toast(`${ICON.check} Exported area-level data only. No personal data included.`, "ok");
   }
 

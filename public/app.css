@@ -1,4 +1,5 @@
-/* DawaSetu Public: citizen app + shared tokens (Partner portal adds partner.css) */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap');
+/* Nuvassa Public: citizen app + shared tokens (Partner portal adds partner.css) */
 @font-face{font-family:Inter;src:url(../fonts/Inter-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Inter;src:url(../fonts/Inter-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:Inter;src:url(../fonts/Inter-SemiBold.woff2) format("woff2");font-weight:600;font-display:swap}
@@ -37,7 +38,7 @@ h1,h2,h3{font-family:SG,Inter,Deva,sans-serif;letter-spacing:-.01em;margin:0}
 .lang{display:flex;background:rgba(0,0,0,.18);border-radius:999px;padding:3px}
 .lang button{padding:4px 9px;border-radius:999px;font-size:12.5px;font-weight:600;opacity:.75}
 .lang button.on{background:#fff;color:var(--teal);opacity:1}
-.abhaBtn{display:flex;align-items:center;gap:7px;background:var(--saffron);color:#3A2104;font-weight:700;font-size:13px;border-radius:999px;padding:7px 13px;box-shadow:0 4px 14px -6px rgba(244,163,64,.8)}
+.abhaBtn{display:flex;align-items:center;gap:7px;background:var(--saffron);color:#3A2104;font-weight:700;font-size:13px;border-radius:999px;padding:7px 13px;box-shadow:0 4px 14px -6px rgba(255,212,59,.8)}
 .abhaBtn svg{width:15px;height:15px}
 .abhaBtn .av,.ac2 i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#fff;color:var(--saffron-d);font-style:normal;font-weight:800;font-size:12px}
 
@@ -52,7 +53,7 @@ h1,h2,h3{font-family:SG,Inter,Deva,sans-serif;letter-spacing:-.01em;margin:0}
 
 /* hero */
 .hero{position:relative;border-radius:24px;padding:clamp(22px,4vw,44px);color:#fff;overflow:visible;
-  background:radial-gradient(900px 300px at 100% 0,rgba(244,163,64,.28),transparent 60%),radial-gradient(600px 300px at 0 100%,rgba(19,160,138,.5),transparent 60%),linear-gradient(135deg,#07463D,var(--teal) 60%,#0E7A69);
+  background:radial-gradient(900px 300px at 100% 0,rgba(255,212,59,.28),transparent 60%),radial-gradient(600px 300px at 0 100%,rgba(19,160,138,.5),transparent 60%),linear-gradient(135deg,#07463D,var(--teal) 60%,#0E7A69);
   box-shadow:var(--sh2);margin-bottom:18px}
 .hero::after{content:"";position:absolute;inset:0;border-radius:24px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Cpath d='M20 14h4v6h6v4h-6v6h-4v-6h-6v-4h6z' fill='%23fff' fill-opacity='.05'/%3E%3C/svg%3E")}
 .hero h1{font-size:clamp(26px,4.4vw,44px);line-height:1.08;max-width:720px}
@@ -109,7 +110,7 @@ h3.pt{margin-top:22px}
 .mapsvg .pin.out .drop{fill:var(--red);opacity:.75}
 .mapsvg .pin.stale .drop{fill:var(--grey)}
 .mapsvg .pin.sel .drop{fill:var(--saffron);stroke:var(--ink);stroke-width:2}
-.mapsvg .pin.sel .halo{fill:rgba(244,163,64,.3)}
+.mapsvg .pin.sel .halo{fill:rgba(255,212,59,.3)}
 .mapsvg .pin:hover .drop{stroke:var(--ink)}
 .mapsvg .pin text{font:700 11px Inter;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:3.5px}
 .mapsvg .mepulse{fill:rgba(44,91,168,.25);animation:pulse 2s infinite;transform-origin:center}
@@ -148,7 +149,7 @@ h3.pt{margin-top:22px}
 .pcard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 16px;box-shadow:var(--sh);cursor:pointer;transition:transform .15s,box-shadow .15s,border-color .15s;border-left:5px solid var(--green)}
 .pcard:hover{transform:translateY(-2px);box-shadow:var(--sh2)}
 .pcard.low{border-left-color:var(--amber)}.pcard.out{border-left-color:var(--red);opacity:.8}.pcard.stale{border-left-color:var(--grey)}
-.pcard.sel{border-color:var(--saffron);box-shadow:0 0 0 3px rgba(244,163,64,.35),var(--sh2)}
+.pcard.sel{border-color:var(--saffron);box-shadow:0 0 0 3px rgba(255,212,59,.35),var(--sh2)}
 .pc1{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
 .pc1 h3{font-size:16.5px}
 .pc1 p{margin:2px 0 0;font-size:13px;color:var(--mute)}
@@ -352,3 +353,11 @@ h3.pt{margin-top:22px}
 .center{text-align:center}
 .found .rx>div:first-child{background:#E3F6EE;color:#13734D}
 @media (max-width:600px){.sos{bottom:74px;right:12px;padding:10px 12px}.sos span{display:none}.quick>*{min-width:0}.scanopts{grid-template-columns:1fr}}
+
+/* ---- Nuvassa brand layer (Dec 2026) ---- */
+.nvlogo{display:inline-flex;align-items:baseline;font-family:Outfit,Inter,sans-serif;font-weight:600;letter-spacing:-.04em;line-height:1;white-space:nowrap;text-transform:none}
+.nvlogo .nvcap{display:inline-flex;flex-direction:column;width:.56em;height:.86em;border-radius:.28em;overflow:hidden;border:.06em solid currentColor;margin:0 .04em;transform:translateY(.08em) rotate(-18deg)}
+.nvlogo .nvcap i{flex:1;display:block}.nvlogo .nvcap i:first-child{background:currentColor}.nvlogo .nvcap i:last-child{background:#FFD43B}
+:root{--teal:#047857;--teal2:#05966A;--teal3:#10B981;--mint:#DDF5EA;--mint2:#EFFAF4;--saffron:#FFD43B;--saffron-d:#8A6A00;--cream:#EEF1FF;--ink:#0A0F2C;--ink2:#4A5070;--line:#E3E7F4;--bg:#F6F7FB;--blue:#1F3BFF;}
+body,button,input,select,textarea{font-family:Outfit,Inter,system-ui,sans-serif}
+span.nvlogo{color:inherit!important}

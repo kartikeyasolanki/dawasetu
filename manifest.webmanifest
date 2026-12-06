@@ -1,13 +1,13 @@
 {
-  "name": "DawaSetu · Medicine sharing for health centres",
-  "short_name": "DawaSetu",
+  "name": "Nuvassa Gov · Medicine sharing for health centres",
+  "short_name": "Nuvassa Gov",
   "description": "Predicts medicine stock-outs at primary health centres and moves spare stock between neighbours before anyone runs out.",
   "start_url": "./?view=phone",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0A1F44",
-  "theme_color": "#0A1F44",
+  "background_color": "#1E3A8A",
+  "theme_color": "#1E3A8A",
   "lang": "en-IN",
   "icons": [
     { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },

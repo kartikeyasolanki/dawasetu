@@ -1,4 +1,4 @@
-/* DawaSetu Public: citizen app (synthetic demo data). */
+/* Nuvassa Public: citizen app (synthetic demo data). */
 (function () {
   const D = window.DSP, S = window.DSPS, { $, $$, esc, km, med, ph, level, ago, rs, ICON } = S;
   const st = { tab: "search", town: "powai", q: "", medId: null, radius: 5, filter: "all", sel: null, lang: "en",
@@ -31,7 +31,7 @@
   function shell() {
     root.innerHTML = `
     <header class="top">
-      <div class="brand"><img src="../icons/logo-mark-light.svg" alt=""><div><b>Dawa<span>Setu</span></b><small>Public · find medicine near you</small></div></div>
+      <div class="brand"><img src="../icons/logo-mark-light.svg" alt=""><div><b><span class="nvlogo">n<span class="nvcap"><i></i><i></i></span>vassa</span></b><small>Public · find medicine near you</small></div></div>
       <div class="topr">
         <label class="loc">${ICON.pin}<select id="town" aria-label="Your area">${D.towns.map(x => `<option value="${x.id}" ${x.id === st.town ? "selected" : ""}>${x.name}</option>`).join("")}</select></label>
         <div class="lang" role="group" aria-label="Language">${["en", "hi", "mr"].map(l => `<button data-l="${l}" class="${l === st.lang ? "on" : ""}">${{ en: "EN", hi: "हिं", mr: "मरा" }[l]}</button>`).join("")}</div>
@@ -198,7 +198,7 @@
     const p = ph(id), d = km(town(), p);
     const inStock = D.meds.filter(m => level(p, m) !== "out").length;
     const { o, close } = sheet(`<h2>${esc(p.name)}</h2><p class="muted">${esc(p.addr)} · ${d.toFixed(1)} km · ${p.open24 ? "Open 24 hours" : "Open till " + p.closes}</p>
-      <div class="vbox">${ICON.shield}<div><b>Verified DawaSetu partner since ${esc(p.since)}</b><span>Drug licence ${esc(p.licence)} · ABDM facility ID ${esc(p.hfr)} · Pharmacist ${esc(p.pharmacist)}</span></div></div>
+      <div class="vbox">${ICON.shield}<div><b>Verified Nuvassa partner since ${esc(p.since)}</b><span>Drug licence ${esc(p.licence)} · ABDM facility ID ${esc(p.hfr)} · Pharmacist ${esc(p.pharmacist)}</span></div></div>
       <p><b>${inStock}</b> of ${D.meds.length} listed medicines in stock · stock ${ago(p.updatedMin)} · <b>${S.accuracy(p)}%</b> stock accuracy · ★ ${p.rating}</p>
       <div class="minis">${D.meds.slice(0, 12).map(m => `<span class="mini ${level(p, m)}">${esc(/insulin/i.test(m.name)?"Insulin":m.name.split(" ")[0])}</span>`).join("")}</div>
       <button class="btn ghost big" id="flag">${ICON.alert}Report wrong stock</button><p class="muted small">Our team checks with the pharmacy within 1 working day. Three confirmed reports in a month suspend the verified badge.</p>`);
@@ -231,9 +231,9 @@
     const { o, close } = sheet(`<div class="abhahead"><div class="abhalogo">ABHA</div><div><h2>Sign in with ABHA</h2><p class="muted">Ayushman Bharat Health Account · demo of ABDM integration</p></div></div>
       ${why ? `<div class="note">${why}</div>` : ""}
       <div id="step1"><label>ABHA number or ABHA address</label><input id="abhaIn" placeholder="91-5678-2345-1029 or name@abdm" value="91-4417-2290-5836"><button class="btn big" id="sendOtp">Send OTP</button>
-        <p class="muted small">Don't have ABHA? Create one free at abha.abdm.gov.in. DawaSetu never stores your Aadhaar.</p></div>
+        <p class="muted small">Don't have ABHA? Create one free at abha.abdm.gov.in. Nuvassa never stores your Aadhaar.</p></div>
       <div id="step2" class="hide"><label>Enter the 6-digit OTP sent to +91 98•••••410</label><div class="otp">${[0, 1, 2, 3, 4, 5].map(() => `<input maxlength="1" inputmode="numeric">`).join("")}</div><button class="btn big" id="verify">Verify and continue</button><p class="muted small">Demo: any 6 digits work.</p></div>
-      <div id="step3" class="hide"><div class="consent">${ICON.lock}<div><b>DawaSetu requests access to:</b><span>Your name, age and gender · prescriptions from linked facilities (MCGM UHC Powai, ABDM facility IN2700418236), for 30 days · purpose: dispensing medicine</span></div></div><button class="btn big" id="allow">Allow</button><button class="btn ghost big" id="deny">Deny</button></div>`, "abha");
+      <div id="step3" class="hide"><div class="consent">${ICON.lock}<div><b>Nuvassa requests access to:</b><span>Your name, age and gender · prescriptions from linked facilities (MCGM UHC Powai, ABDM facility IN2700418236), for 30 days · purpose: dispensing medicine</span></div></div><button class="btn big" id="allow">Allow</button><button class="btn ghost big" id="deny">Deny</button></div>`, "abha");
     $("#sendOtp", o).onclick = () => { $("#step1", o).classList.add("hide"); $("#step2", o).classList.remove("hide"); const ins = $$(".otp input", o); ins[0].focus(); ins.forEach((i, k) => i.oninput = () => { if (i.value && ins[k + 1]) ins[k + 1].focus(); }); };
     $("#verify", o).onclick = () => { const v = $$(".otp input", o).map(i => i.value).join(""); if (v.length < 6) { $$(".otp input", o).forEach(i => i.value = "1"); } $("#step2", o).classList.add("hide"); $("#step3", o).classList.remove("hide"); };
     $("#deny", o).onclick = close;
@@ -246,7 +246,7 @@
   // ---------- prescription photo to search (reading is simulated in this demo)
   const SAMPLE_RX = S.SAMPLE_RX;
   function scanSheet() {
-    const { o, close } = sheet(`<h2>Scan a prescription</h2><p class="muted">Take a photo of a paper prescription. DawaSetu reads the medicines and finds one pharmacy near you that has all of them.</p>
+    const { o, close } = sheet(`<h2>Scan a prescription</h2><p class="muted">Take a photo of a paper prescription. Nuvassa reads the medicines and finds one pharmacy near you that has all of them.</p>
       <div id="sc1" class="scanopts"><label class="scanbtn">${CAM}<b>Take or upload a photo</b><span>Camera or gallery</span><input type="file" accept="image/*" capture="environment" id="rxFile" hidden></label><button class="scanbtn" id="rxSample">${ICON.rx}<b>Use a sample prescription</b><span>For the demo</span></button></div>
       <div id="sc2" class="hide"><div class="scanview"><div id="rxImg"></div><i class="scanline"></i></div><p class="muted small center" id="scanTxt">Reading handwriting…</p></div>
       <div id="sc3" class="hide"></div>
@@ -300,7 +300,7 @@
         `<ol class="steps">${steps.map((s, i) => `<li class="${i <= idx ? "done" : ""}"><i>${i <= idx ? ICON.check : ""}</i>${s[1]}</li>`).join("")}</ol>`}
         ${r.status === "ready" ? `<div class="code"><span>${r.mode === "delivery" ? "Share this code with the rider" : "Show this code at the counter"}</span><b>${r.code}</b><span>${r.mode === "delivery" ? "Arriving by " + new Date(r.at + 2700000).toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" }) : "Held till " + new Date(r.holdTill).toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" })}</span></div>` : ""}
         ${r.status === "requested" ? `<p class="muted small">${ICON.clock} Waiting for the pharmacy to accept (within 15 minutes)…</p>` : ""}
-        ${r.status === "picked" ? (r.rated ? `<p class="okline">${ICON.check} Thanks for rating. ${r.rated.ok ? "It was there as shown." : "We'll check their stock today."} ${"★".repeat(r.rated.stars)}</p>` : `<div class="rate" data-r="${r.id}"><b>Was the medicine there as DawaSetu showed?</b><div class="row"><button class="btn ghost sm" data-ok="1">${ICON.check}Yes</button><button class="btn red sm" data-ok="0">No, it wasn't</button><span class="stars">${[1, 2, 3, 4, 5].map(n => `<button data-s="${n}" class="${n <= 4 ? "on" : ""}">★</button>`).join("")}</span></div><span class="muted small">Your answer feeds the pharmacy's stock-accuracy score.</span></div>`) : ""}</article>`; }).join("") :
+        ${r.status === "picked" ? (r.rated ? `<p class="okline">${ICON.check} Thanks for rating. ${r.rated.ok ? "It was there as shown." : "We'll check their stock today."} ${"★".repeat(r.rated.stars)}</p>` : `<div class="rate" data-r="${r.id}"><b>Was the medicine there as Nuvassa showed?</b><div class="row"><button class="btn ghost sm" data-ok="1">${ICON.check}Yes</button><button class="btn red sm" data-ok="0">No, it wasn't</button><span class="stars">${[1, 2, 3, 4, 5].map(n => `<button data-s="${n}" class="${n <= 4 ? "on" : ""}">★</button>`).join("")}</span></div><span class="muted small">Your answer feeds the pharmacy's stock-accuracy score.</span></div>`) : ""}</article>`; }).join("") :
       `<div class="emptybig">${ICON.bag}<b>No reservations yet</b><span>Search a medicine and tap Reserve. The pharmacy holds it for you for 2 hours.</span></div>`}</section>`;
     $$("[data-retry]", m).forEach(b => b.onclick = () => { st.tab = "search"; shell(); pickMed(b.dataset.retry); });
     $$(".rate", m).forEach(box => { let stars = 4;
@@ -316,7 +316,7 @@
       ${a.rx.map(r => `<div class="rx"><div>${ICON.rx}</div><div><b>${esc(r[0])}</b><span>${esc(r[1])}</span></div><span class="tag ${r[2] === "Active" ? "ok" : ""}">${r[2]}</span></div>`).join("")}
       <h3 class="pt">Refill reminders</h3>
       ${a.refill.map(([id, n, d, left]) => `<div class="rx refill"><div>${ICON.bell}</div><div><b>${n}</b><span>Runs out about ${d} (${left} days left, from your prescription). We remind you 3 days before and can auto-reserve at your usual pharmacy.</span></div><label class="sw"><input type="checkbox" data-refill="${id}" ${st.refill[st.mem + id] || (!st.mem && id === "metf" && st.refill.metf) ? "checked" : ""}><i></i></label></div>`).join("")}
-      <h3 class="pt">Consents</h3><div class="rx"><div>${ICON.lock}</div><div><b>DawaSetu Public</b><span>Name, age, gender, prescriptions · 30 days · dispensing</span></div><button class="btn ghost sm" id="revoke">Revoke</button></div>
+      <h3 class="pt">Consents</h3><div class="rx"><div>${ICON.lock}</div><div><b>Nuvassa Public</b><span>Name, age, gender, prescriptions · 30 days · dispensing</span></div><button class="btn ghost sm" id="revoke">Revoke</button></div>
       <button class="btn ghost big" id="out">Sign out</button></section>`;
     $$("[data-refill]", m).forEach(c => c.onchange = () => { st.refill[st.mem + c.dataset.refill] = c.checked; sessionStorage.setItem("dsp_refill", JSON.stringify(st.refill)); toast(c.checked ? `${ICON.bell} Reminder on. We'll message you 3 days before it runs out.` : "Reminder off.", c.checked ? "ok" : ""); });
     $$("[data-mem]", m).forEach(b => b.onclick = () => { st.mem = +b.dataset.mem; sessionStorage.setItem("dsp_mem", st.mem); render(); toast(`Now acting for ${esc(FAM[st.mem].name)}. Reservations and reminders use their ABHA.`); });

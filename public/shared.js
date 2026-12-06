@@ -1,4 +1,4 @@
-/* Shared helpers for DawaSetu Public (citizen app) and the pharmacy partner portal. */
+/* Shared helpers for Nuvassa Public (citizen app) and the pharmacy partner portal. */
 (function () {
   const D = window.DSP;
   const $ = (q, el) => (el || document).querySelector(q);

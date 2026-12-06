@@ -1,4 +1,4 @@
-/* DawaSetu HQ: company admin console. Navy = Gov, teal = Public, saffron = Grid. */
+/* Nuvassa HQ: company admin console. Navy = Gov, teal = Public, saffron = Grid. */
 body.hq{background:#EEF2F7}
 .hw{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh}
 .hside{position:sticky;top:0;height:100vh;overflow:auto;display:flex;flex-direction:column;gap:2px;padding:18px 12px;color:#C9D6EA;background:linear-gradient(180deg,#06122B,#0A1F44 55%,#0D2A57)}
@@ -64,7 +64,7 @@ body.hq{background:#EEF2F7}
 .heat th{font-weight:600;color:var(--mute);text-align:left;padding:2px 4px;white-space:nowrap}
 .heat td{text-align:center;border-radius:6px;padding:7px 2px;font-weight:700;color:#3A2104}
 .legendh{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mute);margin-top:8px}
-.legendh i{display:inline-block;width:120px;height:10px;border-radius:5px;background:linear-gradient(90deg,#FFF4E2,#F4A340,#C9431E)}
+.legendh i{display:inline-block;width:120px;height:10px;border-radius:5px;background:linear-gradient(90deg,#EEF1FF,#1F3BFF,#0A0F2C)}
 .rev{display:grid;gap:10px}
 .rv{display:grid;grid-template-columns:200px 1fr 90px;gap:10px;align-items:center;font-size:13px}
 .rv .tr{height:14px;border-radius:7px;background:#EEF1F6;overflow:hidden}.rv .tr i{display:block;height:100%;border-radius:7px}
@@ -79,3 +79,4 @@ a.btn{text-decoration:none}
 @media (max-width:1250px){.band{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:1000px){.g2,.g3{grid-template-columns:1fr}}
 @media (max-width:760px){.hw{grid-template-columns:1fr}.hside{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;padding:10px}.hside .who,.hside h6{display:none}.hside nav{display:flex;overflow:auto;width:100%;gap:2px}.hside a{white-space:nowrap;padding:7px 10px;font-size:12.5px}.band{grid-template-columns:repeat(2,1fr)}.rv{grid-template-columns:120px 1fr 70px}}
+:root{--teal:#0A0F2C;--teal2:#1F3BFF}

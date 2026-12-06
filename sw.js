@@ -1,5 +1,5 @@
-/* DawaSetu offline cache: the whole app works with no network once opened. */
-const CACHE = "dawasetu-v1796550161";
+/* Nuvassa offline cache: the whole app works with no network once opened. */
+const CACHE = "nuvassa-v1796564908";
 const ASSETS = [
 "./css/app.css",
 "./data/ds-data.js",

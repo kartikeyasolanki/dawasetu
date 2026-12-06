@@ -1,4 +1,4 @@
-/* DawaSetu · Phase 2 and Phase 3 modules (working previews on synthetic data)
+/* Nuvassa · Phase 2 and Phase 3 modules (working previews on synthetic data)
    Phase 2: vaccines & cold chain, blood banks, climate-aware planning, smarter forecasts
    Phase 3: Jan Aushadhi Kendras, Maharashtra state view
    Every module reuses the same idea as the core engine: forecast need, share nearest-first, buy last. */
@@ -179,7 +179,7 @@
     const rows = data.map(r => { const next3 = r.mm.slice(day, day + 3).reduce((a, b) => a + b, 0) * rainScale; const cut = D.phcs.filter(p => p.taluka === r.t && p.cutoff); return { t: r.t, next3: Math.round(next3), cut, mm: r.mm, trig: next3 >= 150 && cut.length }; });
     const trig = rows.filter(r => r.trig); const cuts = trig.reduce((s, r) => s + r.cut.length, 0);
     const W = 640, Hh = 190, bw = W / 37;
-    el.innerHTML = note("Phase 2 · DawaSetu reads the IMD district rainfall forecast. When 3-day rain over 150 mm is forecast for a taluka with cut-off centres, it starts the 45-day monsoon pre-positioning plan by itself. Forecast series here are synthetic.") + `
+    el.innerHTML = note("Phase 2 · Nuvassa reads the IMD district rainfall forecast. When 3-day rain over 150 mm is forecast for a taluka with cut-off centres, it starts the 45-day monsoon pre-positioning plan by itself. Forecast series here are synthetic.") + `
       <div class="card"><div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center"><div style="flex:1;min-width:240px"><h3>🛰️ Forecast for ${ds} 2027</h3><div class="hint" style="margin:0">Drag the date to watch the monsoon arrive.</div></div>
         <label class="muted" style="font-size:12.5px">Date <input type="range" id="rDay" min="0" max="33" value="${day}" style="width:200px;vertical-align:middle"></label>
         <label class="muted" style="font-size:12.5px">Rain intensity <input type="range" id="rScale" min="0.5" max="1.6" step="0.1" value="${rainScale}" style="width:140px;vertical-align:middle"> ${Math.round(rainScale * 100)}%</label></div>
@@ -188,12 +188,12 @@
         ${[0, 7, 14, 21, 28, 36].map(d => `<text x="${d * bw + 2}" y="${Hh - 5}" style="font-size:10px;fill:var(--muted)">${new Date(2027, 4, 25 + d).toLocaleDateString("en-IN", { day: "numeric", month: "short" })}</text>`).join("")}</svg></div>
       <div class="cmd"><div class="card" style="overflow-x:auto"><h3>Taluka trigger check</h3><div class="hint">Rule: next 3 days ≥ 150 mm and the taluka has centres that get cut off.</div>
         <table class="tbl"><tr><th>Taluka</th><th>Next 3 days</th><th>Cut-off centres</th><th>Status</th></tr>${rows.map(r => `<tr><td><b>${r.t}</b></td><td><div style="display:flex;align-items:center;gap:8px"><div style="height:8px;border-radius:4px;background:${r.next3 >= 150 ? "var(--red)" : "var(--blue)"};width:${Math.min(120, r.next3 / 3)}px"></div>${r.next3} mm</div></td><td>${r.cut.length ? r.cut.map(p => p.name).join(", ") : "–"}</td><td>${r.trig ? '<span class="tag red">Pre-position now</span>' : r.next3 >= 150 ? '<span class="tag amber">Heavy rain, no cut-offs</span>' : '<span class="tag green">Watch</span>'}</td></tr>`).join("")}</table></div>
-        <div class="side"><div class="card"><h3>${trig.length ? "⚠️ Trigger fired" : "✓ No trigger yet"}</h3><div class="hint">${trig.length ? `${cuts} centres in ${trig.map(r => r.t).join(", ")} need 45 days of stock before the roads close.` : "DawaSetu keeps checking the forecast every morning."}</div>
+        <div class="side"><div class="card"><h3>${trig.length ? "⚠️ Trigger fired" : "✓ No trigger yet"}</h3><div class="hint">${trig.length ? `${cuts} centres in ${trig.map(r => r.t).join(", ")} need 45 days of stock before the roads close.` : "Nuvassa keeps checking the forecast every morning."}</div>
           ${palMap("rainMap", D.phcs.map(p => ({ id: p.id, lat: p.lat, lon: p.lon, cls: p.cutoff ? (trig.some(r => r.t === p.taluka) ? "red" : "amber") : "green", r: p.cutoff ? 1.2 : .8 })), [])}
           <button class="btn saffron big" id="rGo" style="width:100%;justify-content:center;margin-top:12px" ${trig.length ? "" : "disabled"}>▶ Open the monsoon pre-positioning plan</button></div></div></div>`;
     $("#rDay", el).oninput = e => { rainDay = +e.target.value; renderClimate(el, ctx); };
     $("#rScale", el).onchange = e => { rainScale = +e.target.value; renderClimate(el, ctx); };
-    $("#rGo", el).onclick = () => { DS.log("DawaSetu", "Rain trigger", "IMD forecast fired pre-positioning for " + trig.map(r => r.t).join(", ")); DS.set({ scenario: "monsoon", applied: false }); ctx.show("command"); DS.toast("Monsoon plan loaded. Press Rebalance district."); };
+    $("#rGo", el).onclick = () => { DS.log("Nuvassa", "Rain trigger", "IMD forecast fired pre-positioning for " + trig.map(r => r.t).join(", ")); DS.set({ scenario: "monsoon", applied: false }); ctx.show("command"); DS.toast("Monsoon plan loaded. Press Rebalance district."); };
   }
 
   // =====================================================================
@@ -247,7 +247,7 @@
     } });
     const pat = gaps.reduce((s, g) => s + g.patients, 0), saved = gaps.reduce((s, g) => s + g.patients * (g.pvt - g.ja), 0);
     const near = gaps.filter(g => g.d <= 15).length;
-    el.innerHTML = note("Phase 3 · When a centre will still run short, DawaSetu sends patients and pharmacists to the nearest Jan Aushadhi Kendra that stocks the generic, instead of a private chemist. Kendra locations and stock are synthetic.") + `
+    el.innerHTML = note("Phase 3 · When a centre will still run short, Nuvassa sends patients and pharmacists to the nearest Jan Aushadhi Kendra that stocks the generic, instead of a private chemist. Kendra locations and stock are synthetic.") + `
       <div class="kpis">${kpi("Kendras in the network", kendras.length, "generic medicines at fixed low prices", "var(--green)")}${kpi("Patients who can still be served", fmt(pat), DS.state.applied ? "gaps left after sharing" : "before sharing", "var(--saffron)")}
       ${kpi("Saved vs private chemists", DS.rs(saved), "families' money, 14 days", "var(--blue)")}${kpi("Gaps with a Kendra within 15 km", gaps.length ? Math.round(100 * near / gaps.length) + "%" : "–", "", "var(--violet)")}</div>
       <div class="cmd"><div class="card mapcard" style="min-height:440px"><div class="maphead"><span class="crumb">PHCs and Jan Aushadhi Kendras</span></div>
@@ -280,13 +280,13 @@
     const sel = ds.find(d => d.name === stateSel) || ds[0];
     el.innerHTML = note("Phase 3 · One state view for the National Health Mission. Palghar uses the live plan from this demo; the other 35 districts are synthetic until their e-Aushadhi data is connected.") + `
       <div class="kpis">${kpi("Districts", "36", "Maharashtra", "var(--blue)")}${kpi("Rural health centres covered", fmt(tot), "Mumbai uses urban centres", "var(--green)")}
-      ${kpi("Patients turned away · 14 days", fmt(stateAfter ? patA : patB), stateAfter ? "↓ " + Math.round(100 * (1 - patA / patB)) + "% with DawaSetu" : "today, without DawaSetu", "var(--saffron)")}${kpi("Statewide roll-out", "2028", "after the Palghar pilot", "var(--violet)")}</div>
+      ${kpi("Patients turned away · 14 days", fmt(stateAfter ? patA : patB), stateAfter ? "↓ " + Math.round(100 * (1 - patA / patB)) + "% with Nuvassa" : "today, without Nuvassa", "var(--saffron)")}${kpi("Statewide roll-out", "2028", "after the Palghar pilot", "var(--violet)")}</div>
       <div class="cmd"><div class="card mapcard" style="min-height:500px"><div class="maphead"><span class="crumb">India › <b>Maharashtra</b></span><span style="flex:1"></span>
-        <div class="seg"><button class="${stateAfter ? "" : "on"}" data-a="0">Today</button><button class="${stateAfter ? "on" : ""}" data-a="1">With DawaSetu</button></div></div>
+        <div class="seg"><button class="${stateAfter ? "" : "on"}" data-a="0">Today</button><button class="${stateAfter ? "on" : ""}" data-a="1">With Nuvassa</button></div></div>
         <svg class="map" id="stMap" viewBox="${box.join(" ")}" preserveAspectRatio="xMidYMid meet" style="min-height:500px">${ds.map(d => `<path data-n="${d.name}" d="${DS.pathOf(d.geom)}" fill="${col(v(d))}" stroke="${d.name === stateSel ? "var(--navy)" : "#fff"}" stroke-width="${d.name === stateSel ? 2.4 : .8}" vector-effect="non-scaling-stroke" style="cursor:pointer;transition:fill .6s"><title>${d.name}</title></path>`).join("")}</svg>
         <div class="legend"><span><i style="background:#2FA37A"></i>&lt;12%</span><span><i style="background:#9BCB6B"></i>&lt;25%</span><span><i style="background:#E9A800"></i>&lt;40%</span><span><i style="background:#F08A3C"></i>&lt;55%</span><span><i style="background:#E5484D"></i>55%+ centres short</span></div></div>
         <div class="side"><div class="card"><h3>📍 ${sel.name}${sel.real ? ' <span class="tag green">live demo data</span>' : ' <span class="tag saffron">synthetic</span>'}</h3><div class="hint">Click any district on the map.</div>
-          <div class="ba"><div class="x"><div class="l">Centres short today</div><div class="v" style="color:var(--red)">${Math.round(sel.before * 100)}%</div></div><div class="arrow">→</div><div class="x"><div class="l">With DawaSetu</div><div class="v" style="color:var(--green)">${Math.round(sel.after * 100)}%</div></div></div>
+          <div class="ba"><div class="x"><div class="l">Centres short today</div><div class="v" style="color:var(--red)">${Math.round(sel.before * 100)}%</div></div><div class="arrow">→</div><div class="x"><div class="l">With Nuvassa</div><div class="v" style="color:var(--green)">${Math.round(sel.after * 100)}%</div></div></div>
           <table class="tbl" style="margin-top:10px"><tr><td>Health centres</td><td><b>${sel.phcs || "Urban network"}</b></td></tr><tr><td>Patients turned away · 14 days</td><td><b>${fmt(sel.pat)} → ${fmt(sel.patA)}</b></td></tr></table></div>
           <div class="card"><h3>Worst districts today</h3><div class="list" style="max-height:260px">${ds.filter(d => d.phcs).sort((a, b) => b.before - a.before).slice(0, 8).map(d => `<div class="row" data-n="${d.name}" style="cursor:pointer"><span class="dot" style="background:${col(d.before)}"></span><div class="grow"><div class="t">${d.name}</div><div class="s">${Math.round(d.before * 100)}% short → ${Math.round(d.after * 100)}%</div></div></div>`).join("")}</div></div></div></div>`;
     $$(".seg button", el).forEach(b => b.onclick = () => { stateAfter = b.dataset.a === "1"; renderState(el); });

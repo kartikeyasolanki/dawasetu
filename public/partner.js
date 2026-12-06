@@ -1,4 +1,4 @@
-/* DawaSetu Partner: pharmacy portal (synthetic demo data). Talks to the citizen app through shared.js (same browser). */
+/* Nuvassa Partner: pharmacy portal (synthetic demo data). Talks to the citizen app through shared.js (same browser). */
 (function () {
   const D = window.DSP, S = window.DSPS, { $, $$, esc, med, ph, level, ago, rs, ICON } = S;
   const p = ph(D.demoPharmacy);
@@ -21,7 +21,7 @@
   function shell() {
     root.innerHTML = `<div class="pw">
       <aside class="side">
-        <div class="brand"><img src="../icons/logo-mark-light.svg" alt=""><div><b>Dawa<span>Setu</span></b><small>Partner · pharmacy portal</small></div></div>
+        <div class="brand"><img src="../icons/logo-mark-light.svg" alt=""><div><b><span class="nvlogo">n<span class="nvcap"><i></i><i></i></span>vassa</span></b><small>Partner · pharmacy portal</small></div></div>
         <nav>
           <a href="#dash" class="on">${ICONS.grid}Dashboard</a>
           <a href="#res">${ICONS.bag}Reservations<em id="navc"></em></a>
@@ -33,22 +33,22 @@
         <div class="store"><b>${esc(p.name)}</b>${esc(p.addr)}<br>Pharmacist on duty: ${esc(p.pharmacist)}</div>
       </aside>
       <main class="pmain">
-        <div class="phead" id="dash"><div><h1>${["Good morning", "Good afternoon", "Good evening"][new Date().getHours() < 12 ? 0 : new Date().getHours() < 17 ? 1 : 2]}, ${esc(p.name)}</h1><p>${esc(p.addr)} · Verified DawaSetu partner since ${esc(p.since)}</p></div>
-          <span class="live"><i></i>Live on DawaSetu Public</span></div>
+        <div class="phead" id="dash"><div><h1>${["Good morning", "Good afternoon", "Good evening"][new Date().getHours() < 12 ? 0 : new Date().getHours() < 17 ? 1 : 2]}, ${esc(p.name)}</h1><p>${esc(p.addr)} · Verified Nuvassa partner since ${esc(p.since)}</p></div>
+          <span class="live"><i></i>Live on Nuvassa Public</span></div>
         <section class="kpis">
           <div class="kpi"><span>Searches within 2 km today</span><b>312</b><small>▲ 18% vs last week</small></div>
           <div class="kpi"><span>Reservations this week</span><b id="kRes">27</b><small id="kWait" class="w"></small></div>
-          <div class="kpi"><span>Walk-ins sent by DawaSetu</span><b>61</b><small>≈ ₹38,400 sales this month</small></div>
+          <div class="kpi"><span>Walk-ins sent by Nuvassa</span><b>61</b><small>≈ ₹38,400 sales this month</small></div>
           <div class="kpi"><span>Stock freshness score</span><b>98%</b><small>Synced every 15 min</small></div>
         </section>
         <section class="g2">
           <div class="box" id="res"><div class="bh"><h2>${ICONS.bag}Incoming reservations</h2><span class="muted">Accept within 15 minutes · held for 2 hours</span></div><div id="incList"></div></div>
-          <div class="box" id="stock"><div class="bh"><h2>${ICONS.box}Your stock on DawaSetu</h2><span class="muted">${D.meds.length} listed medicines</span></div>
+          <div class="box" id="stock"><div class="bh"><h2>${ICONS.box}Your stock on Nuvassa</h2><span class="muted">${D.meds.length} listed medicines</span></div>
             <div class="syncrow">${ICONS.sync}<div><b>Billing software connected.</b> Stock syncs every 15 min; last sync ${ago(p.updatedMin)}. Edit here only to correct a count.</div></div>
             <input class="sfind" id="sfind" placeholder="Find a medicine in your stock">
             <div class="scroll"><table class="stbl"><thead><tr><th>Medicine</th><th>Status</th><th>Qty</th></tr></thead><tbody id="stb"></tbody></table></div></div>
         </section>
-        <section class="box" id="expiry"><div class="bh"><h2>${ICONS.clock}Near-expiry stock: sell it, don't bin it</h2><span class="muted">DawaSetu Grid preview · links your shop to government PHCs nearby</span></div>
+        <section class="box" id="expiry"><div class="bh"><h2>${ICONS.clock}Near-expiry stock: sell it, don't bin it</h2><span class="muted">Nuvassa Grid preview · links your shop to government PHCs nearby</span></div>
           <div id="expList"></div>
           <div class="tip">${ICONS.trend}<div>Instead of expiring on your shelf, medicines with 2 to 4 months left are offered to PHCs that are about to run out. The PHC pays a rate agreed with the district, and the government van picks it up on its route.</div></div></section>
         <section class="g2">
@@ -89,7 +89,7 @@
         <div class="i3">${r.status === "requested" ? `<button class="btn sm" data-a="accept">${ICON.check}Accept and hold</button><button class="btn red sm" data-a="decline">Can't hold</button>${r.rx ? `<button class="btn ghost sm" data-a="rx">${ICON.rx}View prescription</button>` : ""}` :
           r.status === "ready" ? `<span class="codebig">${r.code}</span><span class="muted small">Held till ${new Date(r.holdTill).toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" })}</span><button class="btn ghost sm" data-a="picked">Mark picked up</button>` :
           r.status === "declined" ? `<span class="muted small">Declined · customer offered the next nearest partner</span>` : `<span class="muted small">${ICON.check} Picked up</span>`}</div></article>`;
-    }).join("") : `<div class="none"><b>No reservations yet</b>When someone nearby reserves a medicine on DawaSetu Public, it appears here instantly.</div>`;
+    }).join("") : `<div class="none"><b>No reservations yet</b>When someone nearby reserves a medicine on Nuvassa Public, it appears here instantly.</div>`;
     $$("#incList [data-a]").forEach(b => b.onclick = () => {
       const id = b.closest(".inc").dataset.id, r = S.load().find(x => x.id === id), a = b.dataset.a;
       if (a === "accept") {
@@ -115,7 +115,7 @@
       return `<tr><td class="mn"><b>${esc(m.name)}</b><span>Batch ${x.batch}</span></td><td><span class="lvl ${x.days < 60 ? "out" : "low"}">${x.exp} · ${x.days} days</span></td><td><b>${x.qty}</b></td>
         <td class="mn"><b>${esc(x.phc)}</b><span>${x.dkm} km · ${esc(x.need)}</span></td>
         <td>${!s ? `<button class="btn sm" data-x="${i}">Offer for ${rs(val)}</button>` : s === "sent" ? `<span class="muted small">${ICON.clock} Waiting for the PHC pharmacist…</span>` : `<span class="okline" style="margin:0">${ICON.check}Accepted · van pickup Tue</span>`}</td></tr>`; }).join("")}</tbody></table>`;
-    $$("#expList [data-x]").forEach(b => b.onclick = () => { const i = +b.dataset.x; expSt[i] = "sent"; expiry(); toast(`${ICON.check} Offered to ${esc(exp[i].phc)} through DawaSetu Grid.`, "ok");
+    $$("#expList [data-x]").forEach(b => b.onclick = () => { const i = +b.dataset.x; expSt[i] = "sent"; expiry(); toast(`${ICON.check} Offered to ${esc(exp[i].phc)} through Nuvassa Grid.`, "ok");
       setTimeout(() => { expSt[i] = "ok"; expiry(); toast(`${ICON.check} ${esc(exp[i].phc)} accepted. The district van collects it on Tuesday's route.`, "ok"); }, 3500); });
   }
 

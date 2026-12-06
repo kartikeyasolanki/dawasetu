@@ -1,4 +1,4 @@
-/* DawaSetu Public demo data. ALL SYNTHETIC: pharmacy names, people, IDs, stock and prices are made up for the demo.
+/* Nuvassa Public demo data. ALL SYNTHETIC: pharmacy names, people, IDs, stock and prices are made up for the demo.
    Area: Powai and Andheri East, Mumbai. Coordinates are approximate neighbourhood points, not real shops. */
 (function () {
   // Seeded random so every visitor sees the same demo

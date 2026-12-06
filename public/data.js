@@ -1,4 +1,4 @@
-/* DawaSetu Public demo data. All pharmacies, people, IDs and stock are synthetic (made up for the demo). */
+/* Nuvassa Public demo data. All pharmacies, people, IDs and stock are synthetic (made up for the demo). */
 (function () {
   let s = 20261206; const R = () => (s = (s * 16807) % 2147483647, (s - 1) / 2147483646);
   const pick = a => a[Math.floor(R() * a.length)];

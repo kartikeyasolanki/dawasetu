@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DawaSetu Public · Showcase: pharmacy Partner portal and citizen app, live</title>
-<meta name="theme-color" content="#0B5D51">
+<title>Nuvassa Public · Showcase: pharmacy Partner portal and citizen app, live</title>
+<meta name="theme-color" content="#047857">
 <link rel="icon" href="../icons/icon-32.png">
 <link rel="stylesheet" href="app.css">
 <style>
@@ -43,30 +43,37 @@
   footer canvas,footer img.qr{background:#fff;border-radius:10px;padding:6px;width:86px;height:86px}
   .fnote{font-size:12px;opacity:.7}
 </style>
+<style>
+/* ---- Nuvassa brand layer (Dec 2026) ---- */
+.nvlogo{display:inline-flex;align-items:baseline;font-family:Outfit,Inter,sans-serif;font-weight:600;letter-spacing:-.04em;line-height:1;white-space:nowrap;text-transform:none}
+.nvlogo .nvcap{display:inline-flex;flex-direction:column;width:.56em;height:.86em;border-radius:.28em;overflow:hidden;border:.06em solid currentColor;margin:0 .04em;transform:translateY(.08em) rotate(-18deg)}
+.nvlogo .nvcap i{flex:1;display:block}.nvlogo .nvcap i:first-child{background:currentColor}.nvlogo .nvcap i:last-child{background:#FFD43B}
+span.nvlogo{color:inherit!important}
+</style>
 </head>
 <body>
 <div class="stage">
   <header>
-    <img src="../icons/logo-mark-light.svg" alt="DawaSetu logo">
-    <div class="w">Dawa<b>Setu</b></div>
+    <img src="../icons/logo-mark-light.svg" alt="Nuvassa logo">
+    <div class="w"><span class="nvlogo">n<span class="nvcap"><i></i><i></i></span>vassa</span></div>
     <div class="tag2"><b style="color:#fff">Public</b> · see which verified pharmacy near you has your medicine, then reserve it.</div>
     <div class="sp"></div>
     <div class="live"><i></i>Reserve on the phone, accept on the laptop. Both screens are live.</div>
   </header>
   <div class="devices"><div class="scaler" id="scaler">
     <div class="laptop">
-      <div class="lid"><iframe id="fDesk" src="partner.html" title="DawaSetu Partner pharmacy portal"></iframe></div>
+      <div class="lid"><iframe id="fDesk" src="partner.html" title="Nuvassa Partner pharmacy portal"></iframe></div>
       <div class="base"></div>
-      <div class="cap">DawaSetu Partner · pharmacy counter laptop</div>
+      <div class="cap">Nuvassa Partner · pharmacy counter laptop</div>
     </div>
     <div class="iphone">
       <div class="island"></div><div class="btnside"></div>
-      <div class="scr"><div class="sbar"><span id="clk">9:41</span><span>▂▄▆ ◉ ▮</span></div><iframe id="fPhone" src="index.html" title="DawaSetu Public citizen app"></iframe></div>
-      <div class="cap">DawaSetu Public · citizen app</div>
+      <div class="scr"><div class="sbar"><span id="clk">9:41</span><span>▂▄▆ ◉ ▮</span></div><iframe id="fPhone" src="index.html" title="Nuvassa Public citizen app"></iframe></div>
+      <div class="cap">Nuvassa Public · citizen app</div>
     </div>
   </div></div>
   <footer>
-    <div><b>Kartikeya Solanki, Founder</b> · Hrishikesh Shashikant Deshmukh and Keerthivasan J, Co-founders · IIM Mumbai<div class="fnote">Pilot city: Mumbai · pharmacies, IDs, people and stock are synthetic demo data · ABHA sign-in is a mock of the ABDM flow</div></div>
+    <div><b>Kartikeya Solanki, Founder and CEO</b> · Hrishikesh Shashikant Deshmukh (CPGA) and Keerthivasan J (COO), Co-founders · IIM Mumbai<div class="fnote">Pilot city: Mumbai · pharmacies, IDs, people and stock are synthetic demo data · ABHA sign-in is a mock of the ABDM flow</div></div>
     <div class="sp"></div>
     <div style="text-align:right"><b>Try it on your phone</b><div class="fnote" id="qrUrl"></div></div>
     <div id="qr"></div>
@@ -85,7 +92,7 @@
   const clk = () => document.getElementById("clk").textContent = new Date().toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit", hour12: false }); clk(); setInterval(clk, 30000);
   const url = (window.DS_CONFIG && DS_CONFIG.publicUrl ? DS_CONFIG.publicUrl.replace(/\/?$/, "/") + "public/" : location.href.replace(/showcase\.html.*$/, ""));
   document.getElementById("qrUrl").textContent = url.replace(/^https?:\/\//, "");
-  try { const q = qrcode(0, "M"); q.addData(url); q.make(); document.getElementById("qr").innerHTML = q.createImgTag(3, 0).replace("<img", '<img class="qr" alt="QR code to open DawaSetu"'); } catch (e) {}
+  try { const q = qrcode(0, "M"); q.addData(url); q.make(); document.getElementById("qr").innerHTML = q.createImgTag(3, 0).replace("<img", '<img class="qr" alt="QR code to open Nuvassa"'); } catch (e) {}
 </script>
 </body>
 </html>

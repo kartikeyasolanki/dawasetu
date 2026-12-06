@@ -1,4 +1,4 @@
-/* DawaSetu · District Command Centre (laptop view) */
+/* Nuvassa · District Command Centre (laptop view) */
 (function () {
   "use strict";
   const { D, G } = DS;
@@ -36,8 +36,8 @@
     centres: ["Health centres", "Every centre, every medicine: days of stock left"],
     logistics: ["Routes & purchase orders", "One van run picks up and drops off many medicines"],
     sim: ["What-if simulator", "Change the rules or add an outbreak. The plan updates live"],
-    impact: ["Impact & ROI", "What DawaSetu saves patients, the district and the state"],
-    integ: ["Integrations & audit trail", "How DawaSetu plugs into government systems"],
+    impact: ["Impact & ROI", "What Nuvassa saves patients, the district and the state"],
+    integ: ["Integrations & audit trail", "How Nuvassa plugs into government systems"],
     future: ["Future scope", "One engine for every essential supply chain in public health"],
     method: ["How it works", "Data, forecasting, optimisation and the team"] };
   if (PH) Object.assign(TITLES, PH.titles);
@@ -51,17 +51,17 @@
     <div id="splash">
       <div class="syn">Demo · synthetic stock data</div>
       <img class="mark" src="icons/logo-mark-light.svg" alt="">
-      <h1>Dawa<b>Setu</b></h1><div class="dev">दवा सेतु</div>
+      <h1><span class="nvlogo">n<span class="nvcap"><i></i><i></i></span>vassa</span></h1><div class="dev">नुवासा</div>
       <div class="tag">No patient turned away while medicine sits next door.</div>
       <div class="tag2">पास में दवा हो, तो कोई मरीज़ खाली हाथ न लौटे।</div>
       <button class="go" id="enter">Enter command centre →</button>
-      <div class="credits">Team Lead: ${DS_CONFIG.team.lead} · ${DS_CONFIG.team.members.join(" · ")}<br>${DS_CONFIG.team.institute} · Buildathon 2026</div>
+      <div class="credits">Founder and CEO: ${DS_CONFIG.team.lead} · Co-founders: · ${DS_CONFIG.team.members.join(" · ")}<br>${DS_CONFIG.team.institute} · Buildathon 2026</div>
     </div>
     <div class="shell">
       <aside class="rail">
-        <div class="brand"><img src="icons/logo-mark-light.svg" alt=""><div><div class="w">Dawa<b>Setu</b></div><div class="s">District command</div></div></div>
+        <div class="brand"><img src="icons/logo-mark-light.svg" alt=""><div><div class="w"><span class="nvlogo">n<span class="nvcap"><i></i><i></i></span>vassa</span></div><div class="s">District command</div></div></div>
         ${NAV.map(n => n[0] === "grp" ? `<div class="grp">${n[1]}</div>` : `<button class="nav" data-v="${n[0]}">${n[2]}<span>${n[1]}</span>${n[0] === "command" ? '<span class="pill" id="navRed"></span>' : ""}</button>`).join("")}
-        <div class="foot">All stock, usage and expiry figures are synthetic. PHC names are real (Palghar, Maharashtra).<br>© ${new Date().getFullYear()} DawaSetu · ${DS_CONFIG.team.institute}</div>
+        <div class="foot">All stock, usage and expiry figures are synthetic. PHC names are real (Palghar, Maharashtra).<br>© ${new Date().getFullYear()} Nuvassa · ${DS_CONFIG.team.institute}</div>
       </aside>
       <section class="main">
         <header class="top">
@@ -240,7 +240,7 @@
       ["Patients' out-of-pocket spend at private chemists", sim.oop, r.simBefore.oop, "var(--blue)", "rs"],
       ["Medicine set to expire unused", applied ? r.wasteAfter : r.wasteBefore, r.wasteBefore, "var(--violet)", "rs"],
     ];
-    $("#kpis").innerHTML = k.map((x, i) => `<div class="kpi"><div class="bar" style="background:${x[3]}"></div><div class="l">${x[0]}</div><div class="v num" id="k${i}">0</div><div class="d ${applied ? "good" : ""}">${applied ? "↓ " + Math.round(100 * (1 - x[1] / Math.max(1, x[2]))) + "% after DawaSetu" : "Before DawaSetu"}</div></div>`).join("");
+    $("#kpis").innerHTML = k.map((x, i) => `<div class="kpi"><div class="bar" style="background:${x[3]}"></div><div class="l">${x[0]}</div><div class="v num" id="k${i}">0</div><div class="d ${applied ? "good" : ""}">${applied ? "↓ " + Math.round(100 * (1 - x[1] / Math.max(1, x[2]))) + "% after Nuvassa" : "Before Nuvassa"}</div></div>`).join("");
     k.forEach((x, i) => DS.countTo($("#k" + i), x[1], 900, x[4] === "rs" ? DS.rs : DS.fmt));
     // map
     const svg = $("#cmap");
@@ -307,7 +307,7 @@
       return { p, reds, ambers, minI, min: meds[minI].cover, pts: Math.round(((applied ? r.simAfter : r.simBefore).perPhc[p.id] || 0)), w: worst(st, p.id, -1) };
     }).sort((a, b) => b.reds - a.reds || a.min - b.min);
     el.innerHTML = `<div class="card" style="padding:0;overflow:hidden">
-      <div style="padding:16px 18px;display:flex;gap:10px;align-items:center"><h3 style="margin:0;flex:1">${applied ? "After DawaSetu plan" : "Today, before any transfers"} · ${D.phcs.length} PHCs</h3>
+      <div style="padding:16px 18px;display:flex;gap:10px;align-items:center"><h3 style="margin:0;flex:1">${applied ? "After Nuvassa plan" : "Today, before any transfers"} · ${D.phcs.length} PHCs</h3>
       <span class="tag red">${rows.filter(x => x.w === "red").length} red</span><span class="tag amber">${rows.filter(x => x.w === "amber").length} amber</span><span class="tag green">${rows.filter(x => x.w === "green").length} safe</span></div>
       <div style="max-height:calc(100vh - 220px);overflow:auto"><table class="tbl"><thead><tr><th>PHC</th><th>Taluka</th><th>Status</th><th>Lowest medicine</th><th>Days left</th><th>12 medicines (days of stock)</th><th>Patients at risk</th><th></th></tr></thead><tbody>
       ${rows.map(x => `<tr class="click" data-id="${x.p.id}"><td><b>${x.p.name}</b></td><td>${x.p.taluka}</td><td><span class="tag ${x.w}">${x.w === "red" ? x.reds + " running out" : x.w === "amber" ? "Watch" : "Safe"}</span></td>
@@ -375,7 +375,7 @@
       <div class="cmd"><div class="card mapcard" id="lHold">${mapSVG("lmap")}<div class="legend">■ District Drug Store · each colour is one van run</div></div>
       <div class="side"><div class="card"><h3>Van runs</h3><div class="hint">Pickups always happen before drops. Each run starts and ends at the District Drug Store.</div><div class="list" id="trips" style="max-height:470px"></div></div></div></div>
       <div class="card" style="margin-top:16px"><div style="display:flex;align-items:center"><h3 style="flex:1">Purchase order · only what sharing can't cover</h3><button class="btn ghost" id="poCsv">${I.download} Download CSV</button></div>
-      <div class="hint">Sent to the District Drug Store. Without DawaSetu, every red centre would raise its own indent.</div>
+      <div class="hint">Sent to the District Drug Store. Without Nuvassa, every red centre would raise its own indent.</div>
       <table class="tbl"><tr><th>Medicine</th><th>Quantity</th><th>Centres</th><th>Govt. value</th></tr>${Object.entries(po).sort((a, b) => b[1].qty * D.meds[b[0]].govt - a[1].qty * D.meds[a[0]].govt).map(([m, o]) => `<tr><td><b>${medName(+m)}</b></td><td class="num">${DS.fmt(o.qty)} ${D.meds[m].unit}s</td><td>${o.centres.size}</td><td class="num">${DS.rs(o.qty * D.meds[m].govt)}</td></tr>`).join("") || '<tr><td colspan="4" class="faint">Nothing to buy. Sharing covers everything.</td></tr>'}
       <tr><td colspan="3"><b>Total</b></td><td class="num"><b>${DS.rs(r.orderValue)}</b></td></tr></table></div>`;
     const svg = $("#lmap"); svg.setAttribute("viewBox", palBox().join(" "));
@@ -387,7 +387,7 @@
     $$("#trips .row").forEach(rw => rw.onmouseenter = () => $$(".route", svg).forEach(p => p.style.opacity = p.dataset.i === rw.dataset.i ? 1 : .08));
     $("#trips").onmouseleave = () => $$(".route", svg).forEach(p => p.style.opacity = "");
     tipify(svg, $("#lHold"), id => `<b>PHC ${DS.phc(id).name}</b>${DS.phc(id).taluka}`);
-    $("#poCsv").onclick = () => download("dawasetu-purchase-order.csv", "medicine,quantity,unit,centres,govt_value_rs\n" + Object.entries(po).map(([m, o]) => `${medName(+m)},${o.qty},${D.meds[m].unit},${o.centres.size},${Math.round(o.qty * D.meds[m].govt)}`).join("\n"));
+    $("#poCsv").onclick = () => download("nuvassa-purchase-order.csv", "medicine,quantity,unit,centres,govt_value_rs\n" + Object.entries(po).map(([m, o]) => `${medName(+m)},${o.qty},${D.meds[m].unit},${o.centres.size},${Math.round(o.qty * D.meds[m].govt)}`).join("\n"));
   }
   function download(name, text, type) { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type: type || "text/csv" })); a.download = name; a.click(); }
 
@@ -419,11 +419,11 @@
     const r = DS.result(); const box = $("#simOut");
     const M = [["Patients turned away", r.simBefore.patients, r.simAfter.patients, DS.fmt], ["Stock-out centre-days", r.simBefore.stockoutDays, r.simAfter.stockoutDays, DS.fmt],
       ["Out-of-pocket spend", r.simBefore.oop, r.simAfter.oop, DS.rs], ["Medicine expiring unused", r.wasteBefore, r.wasteAfter, DS.rs]];
-    box.innerHTML = `<h3>Next ${r.prm.horizon} days · without vs with DawaSetu</h3><div class="hint">${DS.scenario().icon} ${DS.scenario().title}${DS.state.custom ? " + outbreak in " + DS.state.custom.taluka : ""}</div>
+    box.innerHTML = `<h3>Next ${r.prm.horizon} days · without vs with Nuvassa</h3><div class="hint">${DS.scenario().icon} ${DS.scenario().title}${DS.state.custom ? " + outbreak in " + DS.state.custom.taluka : ""}</div>
       <div class="grid" style="grid-template-columns:1fr 1fr;gap:14px">${M.map(([l, b, a, f]) => { const mx = Math.max(b, a, 1);
         return `<div class="kpi"><div class="l">${l}</div><svg viewBox="0 0 300 120" width="100%" class="bars"><rect x="30" y="${110 - 90 * b / mx}" width="100" height="${90 * b / mx}" rx="8" fill="var(--red)" opacity=".85"/><rect x="170" y="${110 - 90 * a / mx}" width="100" height="${90 * a / mx}" rx="8" fill="var(--green)"/>
         <text x="80" y="${104 - 90 * b / mx}" text-anchor="middle" style="font:700 13px SG;fill:var(--text)">${f(b)}</text><text x="220" y="${104 - 90 * a / mx}" text-anchor="middle" style="font:700 13px SG;fill:var(--text)">${f(a)}</text></svg>
-        <div style="display:flex;justify-content:space-around;font-size:11.5px" class="muted"><span>Without</span><span>With DawaSetu</span></div></div>`; }).join("")}</div>
+        <div style="display:flex;justify-content:space-around;font-size:11.5px" class="muted"><span>Without</span><span>With Nuvassa</span></div></div>`; }).join("")}</div>
       <div class="three" style="margin-top:14px;gap:10px"><div class="kpi"><div class="l">Transfers</div><div class="v num" style="font-size:22px">${r.transfers.length}</div></div><div class="kpi"><div class="l">Van runs</div><div class="v num" style="font-size:22px">${r.routes.trips.length}</div></div><div class="kpi"><div class="l">Still to buy</div><div class="v num" style="font-size:22px">${DS.rs(r.orderValue)}</div></div></div>`;
   }
 
@@ -457,7 +457,7 @@
         <div class="faint" style="margin-top:8px;font-size:12px">Payback in about ${Math.max(1, Math.round(12 * cost / Math.max(1, benefit)))} month(s). Patients served per year across ${roi.districts} districts: ~${DS.fmt(saved * perYear * roi.districts)}. Benefit = patients' out-of-pocket savings + medicine not wasted + fuel. Synthetic inputs, for illustration.</div>
       </div></div>
       <div id="report" class="card" style="margin-top:16px">
-        <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid var(--navy);padding-bottom:12px"><img src="icons/logo-mark.svg" width="46"><div style="flex:1"><div style="font:700 22px SG">DawaSetu · Impact report</div><div class="muted">Palghar district · ${DS.scenario().title} · generated ${new Date().toLocaleString("en-IN")}</div></div><span class="tag saffron">Synthetic demo data</span></div>
+        <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid var(--navy);padding-bottom:12px"><img src="icons/logo-mark.svg" width="46"><div style="flex:1"><div style="font:700 22px SG">Nuvassa · Impact report</div><div class="muted">Palghar district · ${DS.scenario().title} · generated ${new Date().toLocaleString("en-IN")}</div></div><span class="tag saffron">Synthetic demo data</span></div>
         <div class="kpis" style="margin-top:14px">
           <div class="kpi"><div class="l">Patients served (vs. no plan)</div><div class="v num">${DS.fmt(saved)}</div></div>
           <div class="kpi"><div class="l">Out-of-pocket saved</div><div class="v num">${DS.rs(oop)}</div></div>
@@ -465,7 +465,7 @@
           <div class="kpi"><div class="l">Centres at risk</div><div class="v num">${countStatus(r.before, "red", -1)} → ${countStatus(r.after, "red", -1)}</div></div></div>
         <div class="two" style="margin-top:14px"><div><h3>Top transfers</h3><table class="tbl">${r.transfers.slice().sort((a, b) => b.qty * D.meds[b.med].retail - a.qty * D.meds[a.med].retail).slice(0, 8).map(t => `<tr><td>${DS.fmt(t.qty)} × ${medName(t.med)}</td><td>${pname(t.from)} → ${pname(t.to)}</td></tr>`).join("")}</table></div>
         <div><h3>Logistics & purchasing</h3><table class="tbl"><tr><td>Van runs</td><td class="num">${r.routes.trips.length}</td></tr><tr><td>Km saved</td><td class="num">${DS.fmt(r.routes.kmSaved)}</td></tr><tr><td>Diesel saved</td><td class="num">${DS.fmt(r.routes.litresSaved)} L</td></tr><tr><td>New purchase needed</td><td class="num">${DS.rs(r.orderValue)}</td></tr><tr><td>Audit entries</td><td class="num">${DS.state.audit.length}</td></tr></table></div></div>
-        <div class="faint" style="margin-top:12px;font-size:11.5px">Prepared for the District Health Officer, Palghar. Team Lead: ${DS_CONFIG.team.lead} · ${DS_CONFIG.team.members.join(" · ")} · ${DS_CONFIG.team.institute}.</div></div>`;
+        <div class="faint" style="margin-top:12px;font-size:11.5px">Prepared for the District Health Officer, Palghar. Founder and CEO: ${DS_CONFIG.team.lead} · Co-founders: · ${DS_CONFIG.team.members.join(" · ")} · ${DS_CONFIG.team.institute}.</div></div>`;
     DS.countTo($("#bigCount"), saved, 1400); DS.countTo($("#c1"), oop, 1400, DS.rs); DS.countTo($("#c2"), waste, 1400, DS.rs); DS.countTo($("#c3"), r.routes.kmSaved, 1400);
     $$("input[data-r]", el).forEach(inp => inp.onchange = inp.oninput = () => { DS.state.roi = Object.assign(roi, { [inp.dataset.r]: +inp.value }); DS.save(true); clearTimeout(window._roi); window._roi = setTimeout(() => renderImpact(), 50); });
     $("#repBtn").onclick = () => { DS.log("District officer", "Impact report exported", DS.scenario().title); window.print(); };
@@ -477,8 +477,8 @@
     el.innerHTML = `<div class="two">
       <div class="card"><div style="display:flex;align-items:center;gap:10px"><div class="ic" style="width:44px;height:44px;border-radius:12px;background:rgba(44,91,168,.12);display:grid;place-items:center;font-size:22px">🏛️</div>
         <div style="flex:1"><h3>e-Aushadhi / DVDMS connector</h3><div class="muted" style="font-size:12.5px">Drugs & Vaccine Distribution Management System (state instance)</div></div><span class="tag ${DS.state.eaConnected ? "green" : "amber"}" id="eaTag">${DS.state.eaConnected ? "Sandbox connected" : "Not connected"}</span></div>
-        <div class="hint" style="margin-top:10px">In production DawaSetu reads facility-wise stock, batch and expiry nightly from the state's e-Aushadhi API, and pushes transfer indents back. Here the connection is simulated with a sandbox.</div>
-        <table class="tbl"><tr><th>e-Aushadhi field</th><th>DawaSetu field</th></tr><tr><td>facility_code</td><td>phc_id</td></tr><tr><td>drug_code / drug_name</td><td>medicine</td></tr><tr><td>batch_no</td><td>batch</td></tr><tr><td>current_stock</td><td>qty</td></tr><tr><td>expiry_date</td><td>exp (days)</td></tr><tr><td>issue_qty (daily)</td><td>usage history</td></tr></table>
+        <div class="hint" style="margin-top:10px">In production Nuvassa reads facility-wise stock, batch and expiry nightly from the state's e-Aushadhi API, and pushes transfer indents back. Here the connection is simulated with a sandbox.</div>
+        <table class="tbl"><tr><th>e-Aushadhi field</th><th>Nuvassa field</th></tr><tr><td>facility_code</td><td>phc_id</td></tr><tr><td>drug_code / drug_name</td><td>medicine</td></tr><tr><td>batch_no</td><td>batch</td></tr><tr><td>current_stock</td><td>qty</td></tr><tr><td>expiry_date</td><td>exp (days)</td></tr><tr><td>issue_qty (daily)</td><td>usage history</td></tr></table>
         <div style="display:flex;gap:8px;margin-top:12px"><button class="btn primary" id="eaBtn">${DS.state.eaConnected ? "Sync now" : "Connect sandbox"}</button><span class="faint" id="eaMsg" style="align-self:center;font-size:12px">${DS.state.eaSync ? "Last sync " + DS.state.eaSync : ""}</span></div></div>
       <div class="card"><h3>📄 Upload real stock data (CSV)</h3><div class="hint">Works today: upload a stock file in this format and every screen re-plans with it.</div>
         <div class="code">phc_id,medicine,batch,qty,expiry_days\nPHC-15,Paracetamol 500 mg,B12345,4200,210</div>
@@ -496,7 +496,7 @@
       const ts = new Date().toLocaleTimeString("en-IN"); DS.set({ eaConnected: true, eaSync: ts }); DS.log("System", "e-Aushadhi sandbox sync", D.phcs.length + " facilities, " + Object.values(D.stock).flat(2).length + " batches");
       DS.toast("Synced with e-Aushadhi sandbox", "🏛️");
     };
-    $("#tplBtn").onclick = () => download("dawasetu-stock.csv", "phc_id,medicine,batch,qty,expiry_days\n" + D.phcs.flatMap(p => D.meds.flatMap((m, i) => D.stock[p.id][i].map(b => `${p.id},${m.name},${b.batch},${b.qty},${b.exp}`))).join("\n"));
+    $("#tplBtn").onclick = () => download("nuvassa-stock.csv", "phc_id,medicine,batch,qty,expiry_days\n" + D.phcs.flatMap(p => D.meds.flatMap((m, i) => D.stock[p.id][i].map(b => `${p.id},${m.name},${b.batch},${b.qty},${b.exp}`))).join("\n"));
     $("#csvIn").onchange = async e => {
       const f = e.target.files[0]; if (!f) return; const txt = await f.text();
       const lines = txt.trim().split(/\r?\n/); const hd = lines.shift().split(",").map(s => s.trim());
@@ -521,13 +521,13 @@
       ["🛰️", "Climate-aware planning", "Pull IMD rainfall forecasts to trigger monsoon pre-positioning automatically, not by calendar.", "rgba(110,91,214,.12)", "Phase 2"],
       ["🧠", "Smarter forecasts", "Add disease-surveillance (IHIP) signals and festivals/migration to the demand model.", "rgba(14,165,183,.12)", "Phase 2"]];
     const P = [["Days 1–15", "Set-up", "MoU with Palghar DHO · e-Aushadhi read access · train 46 pharmacists & ASHA supervisors"],
-      ["Days 16–45", "Shadow mode", "DawaSetu plans every week; officers compare with their own decisions"],
-      ["Days 46–75", "Live transfers", "Officers approve the plan · vans follow DawaSetu routes · SMS fallback on"],
+      ["Days 16–45", "Shadow mode", "Nuvassa plans every week; officers compare with their own decisions"],
+      ["Days 46–75", "Live transfers", "Officers approve the plan · vans follow Nuvassa routes · SMS fallback on"],
       ["Days 76–90", "Measure & scale", "Stock-out days, out-of-pocket spend, wastage vs. last year → case for state rollout"]];
     el.innerHTML = `<div class="three">${F.map((f, i) => `<div class="card future" data-go="${["cold", "blood", "jak", "state", "climate", "signals"][i]}" style="cursor:pointer"><span class="tag blue soon">${f[4]} · try it →</span><div class="feature"><div class="ic" style="background:${f[3]}">${f[0]}</div><div><h3>${f[1]}</h3><div class="muted" style="font-size:13px">${f[2]}</div></div></div></div>`).join("")}</div>
       <div class="hint" style="margin:10px 2px 0">Each card opens a working preview of that module on synthetic data.</div>
       <div class="card" style="margin-top:16px"><h3>90-day Palghar pilot</h3><div class="hint">How we would prove it in the real district</div>
-        <svg viewBox="0 0 1000 150" width="100%">${P.map((p, i) => `<g transform="translate(${i * 250},0)"><rect x="4" y="20" width="238" height="10" rx="5" fill="${["#2C5BA8", "#6E5BD6", "#F4A340", "#2FA37A"][i]}"/><circle cx="10" cy="25" r="9" fill="#fff" stroke="${["#2C5BA8", "#6E5BD6", "#F4A340", "#2FA37A"][i]}" stroke-width="4"/>
+        <svg viewBox="0 0 1000 150" width="100%">${P.map((p, i) => `<g transform="translate(${i * 250},0)"><rect x="4" y="20" width="238" height="10" rx="5" fill="${["#2C5BA8", "#6D28D9", "#C2410C", "#2FA37A"][i]}"/><circle cx="10" cy="25" r="9" fill="#fff" stroke="${["#2C5BA8", "#6D28D9", "#C2410C", "#2FA37A"][i]}" stroke-width="4"/>
         <text x="4" y="58" style="font:700 13px SG;fill:var(--text)">${p[0]} · ${p[1]}</text><foreignObject x="4" y="66" width="232" height="80"><div xmlns="http://www.w3.org/1999/xhtml" style="font-size:12px;color:var(--muted);line-height:1.4">${p[2]}</div></foreignObject></g>`).join("")}</svg></div>
       <div class="card" style="margin-top:16px"><h3>Business model</h3><div class="three" style="margin-top:8px">
         <div><b>Who pays</b><div class="muted">State health department, under the National Health Mission's supply-chain budget. Pilots can be CSR-funded.</div></div>
@@ -539,7 +539,7 @@
   // ================= METHOD =================
   function renderMethod() {
     const el = $("#v-method");
-    el.innerHTML = `<div class="two"><div class="card"><h3>How DawaSetu decides</h3><div class="steps" style="margin-top:12px">
+    el.innerHTML = `<div class="two"><div class="card"><h3>How Nuvassa decides</h3><div class="steps" style="margin-top:12px">
       <div class="step"><div><b>Learn demand.</b> Two years of daily usage → a seasonal index per medicine (ORS peaks in May, malaria kits in August, anti-snake venom in July).<br><span class="faint">Python · pandas</span></div></div>
       <div class="step"><div><b>Forecast.</b> Each centre's last 28 days, with the season removed, projected into the coming weeks. Backtest error: <b>${D.backtestMAPE}%</b> (median, 28 days).</div></div>
       <div class="step"><div><b>Flag risk.</b> Days of stock left = usable stock ÷ forecast daily use. Stock that will expire before use doesn't count.</div></div>
@@ -553,9 +553,9 @@
         <tr><td>12 medicines</td><td><span class="tag green">Real</span> India's essential medicines list</td></tr>
         <tr><td>Stock, usage, batches, expiry</td><td><span class="tag saffron">Synthetic</span> realistic patterns</td></tr>
         <tr><td>PHC map positions</td><td><span class="tag amber">Approximate</span> 4 exact (Talasari)</td></tr></table></div>
-        <div class="card"><h3>Built with</h3><div class="muted">Python (pandas, NumPy, Shapely) for data and forecasting · plain JavaScript for the live planner, SVG maps and charts · works offline and installs to a phone home screen · Claude for “Ask DawaSetu”.</div></div>
+        <div class="card"><h3>Built with</h3><div class="muted">Python (pandas, NumPy, Shapely) for data and forecasting · plain JavaScript for the live planner, SVG maps and charts · works offline and installs to a phone home screen · Claude for “Ask Nuvassa”.</div></div>
         <div class="card" style="display:flex;gap:16px;align-items:center"><div id="qrBox" style="background:#fff;padding:8px;border-radius:12px"></div><div><h3>Try it on your phone</h3><div class="muted" style="font-size:13px">Scan to open the pharmacist app. Tap Share → Add to Home Screen to install it.</div></div></div>
-        <div class="card"><h3>Team</h3><div><b>${DS_CONFIG.team.lead}</b> · Team Lead</div>${DS_CONFIG.team.members.map(m => `<div>${m}</div>`).join("")}<div class="muted" style="margin-top:4px">${DS_CONFIG.team.institute}</div></div></div></div>`;
+        <div class="card"><h3>Team</h3><div><b>${DS_CONFIG.team.lead}</b> · Founder and CEO</div>${DS_CONFIG.team.members.map(m => `<div>${m}</div>`).join("")}<div class="muted" style="margin-top:4px">${DS_CONFIG.team.institute}</div></div></div></div>`;
     renderQR($("#qrBox"), 150);
   }
   function appUrl() { const u = DS_CONFIG.publicUrl || location.href.split("?")[0].split("#")[0]; return u.replace(/index\.html$/, "").replace(/showcase\.html$/, "") + "?view=phone"; }
@@ -565,7 +565,7 @@
     box.innerHTML = q.createSvgTag({ cellSize: Math.floor(size / q.getModuleCount()), margin: 0 });
   }
   function showQR() {
-    $("#dTitle").innerHTML = `<div style="font:700 19px var(--display)">Open DawaSetu on your phone</div>`;
+    $("#dTitle").innerHTML = `<div style="font:700 19px var(--display)">Open Nuvassa on your phone</div>`;
     $("#dBody").innerHTML = `<div style="display:flex;flex-direction:column;align-items:center;gap:14px;padding:20px"><div id="qrBig" style="background:#fff;padding:16px;border-radius:20px;box-shadow:var(--shadow)"></div>
       <div class="code" style="text-align:center">${appUrl()}</div><div class="muted" style="text-align:center;max-width:380px">Scan with the iPhone camera. In Safari tap <b>Share → Add to Home Screen</b>. After the first open it works offline.</div></div>`;
     renderQR($("#qrBig"), 300);
@@ -573,7 +573,7 @@
   }
 
   // ================= start =================
-  if (!DS.state.audit.length) DS.log("System", "DawaSetu started", "Palghar · " + D.phcs.length + " PHCs · synthetic demo data");
+  if (!DS.state.audit.length) DS.log("System", "Nuvassa started", "Palghar · " + D.phcs.length + " PHCs · synthetic demo data");
   shell(); show("command");
   if (!$("#splash").classList.contains("gone")) { /* wait for Enter */ } else setTimeout(() => introZoom(), 200);
   window.DSDash = { show, apply, openCentre };

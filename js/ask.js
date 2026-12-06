@@ -1,5 +1,5 @@
-/* Ask DawaSetu: a chat panel that answers questions about the current district plan.
-   Online: sends the question plus a short summary of the plan to the DawaSetu server (DS_CONFIG.askEndpoint),
+/* Ask Nuvassa: a chat panel that answers questions about the current district plan.
+   Online: sends the question plus a short summary of the plan to the Nuvassa server (DS_CONFIG.askEndpoint),
    which calls Claude with the key kept secret on the server. Offline or if the server is unreachable:
    answers from the plan itself with a built-in rule engine, so the demo never goes blank. */
 (function () {
@@ -75,17 +75,17 @@
       return `Over the next 14 days (simulated, synthetic data):\n• Patients turned away: ${DS.fmt(r.simBefore.patients)} → ${DS.fmt(r.simAfter.patients)}\n• Families' out-of-pocket spend: ${DS.rs(r.simBefore.oop)} → ${DS.rs(r.simAfter.oop)}\n• Medicine expiring unused: ${DS.rs(r.wasteBefore)} → ${DS.rs(r.wasteAfter)}\n• Van km: ${DS.fmt(r.routes.naiveKm)} → ${DS.fmt(r.routes.routeKm)} (${DS.fmt(r.routes.litresSaved)} L diesel saved)`;
     }
     if (/buy|order|purchase|procure|tender/.test(q)) {
-      return `DawaSetu shares first and buys last. In "${sc.title}" it plans ${r.transfers.length} transfers between neighbours and raises ${r.orders.length} purchase-order lines worth ${DS.rs(r.orderValue)} for the gap sharing cannot cover. The Logistics view lists every line and exports a CSV.`;
+      return `Nuvassa shares first and buys last. In "${sc.title}" it plans ${r.transfers.length} transfers between neighbours and raises ${r.orders.length} purchase-order lines worth ${DS.rs(r.orderValue)} for the gap sharing cannot cover. The Logistics view lists every line and exports a CSV.`;
     }
     if (/route|van|km|diesel|fuel|co2|deliver|truck|vehicle/.test(q)) {
       return `${r.routes.trips.length} van runs start at the District Drug Store and pick up before they drop off. Total ${DS.fmt(r.routes.routeKm)} km versus ${DS.fmt(r.routes.naiveKm)} km if each transfer were a separate trip, saving ${DS.fmt(r.routes.litresSaved)} L of diesel (${DS.rs(r.routes.fuelRsSaved)}) and ${DS.fmt(r.routes.co2KgSaved)} kg of CO2.`;
     }
     if (/expir|waste|fefo|date/.test(q)) {
-      return `DawaSetu sends the batch that expires first, and only to a centre that will use it before its date. Medicine expiring unused falls from ${DS.rs(r.wasteBefore)} to ${DS.rs(r.wasteAfter)}; ${r.transfers.filter(t => t.rescue).length} transfers are pure expiry rescues.`;
+      return `Nuvassa sends the batch that expires first, and only to a centre that will use it before its date. Medicine expiring unused falls from ${DS.rs(r.wasteBefore)} to ${DS.rs(r.wasteAfter)}; ${r.transfers.filter(t => t.rescue).length} transfers are pure expiry rescues.`;
     }
     if (/monsoon|rain|cut.?off|flood/.test(q)) {
       const cut = D.phcs.filter(x => x.cutoff).map(x => x.name);
-      return `${cut.length} centres (${cut.join(", ")}) lose road access in the monsoon. In the "Monsoon prep" scenario DawaSetu stocks them for ${r.prm.cutoffDays} days before June, using spare stock from neighbours first.`;
+      return `${cut.length} centres (${cut.join(", ")}) lose road access in the monsoon. In the "Monsoon prep" scenario Nuvassa stocks them for ${r.prm.cutoffDays} days before June, using spare stock from neighbours first.`;
     }
     if (/forecast|predict|season|accura|model|how.*work|algorithm|ml|ai\b/.test(q)) {
       return `1. Learn each medicine's monthly pattern from 24 months of usage (backtest error ${D.backtestMAPE}%).\n2. Forecast each centre's next 14 days, raised for outbreaks or ASHA reports.\n3. Find centres short of 21 days and neighbours with more than they need.\n4. Match the nearest donor first, oldest batch first, within ${r.prm.maxKm} km.\n5. Order new stock only for what is left, then plan van routes.`;
@@ -94,17 +94,17 @@
       return `The ${D.phcs.length} health-centre names and talukas are real (Maharashtra Public Health Department list) and the map uses official Survey of India boundaries. Stock, usage and prices are synthetic for this demo; the Integrations view shows how real e-Aushadhi or CSV data plugs in.`;
     }
     if (/asha|outbreak|report|diarr|fever|dengue/.test(q)) {
-      return `An ASHA worker can report a cluster of cases from the phone app. DawaSetu raises the forecast for the matching medicines in that taluka (for diarrhoea: ORS and zinc) and re-plans the district in seconds.`;
+      return `An ASHA worker can report a cluster of cases from the phone app. Nuvassa raises the forecast for the matching medicines in that taluka (for diarrhoea: ORS and zinc) and re-plans the district in seconds.`;
     }
     if (/team|who|built|made/.test(q)) {
       const t = (window.DS_CONFIG || {}).team || {};
-      return `DawaSetu was built by ${t.lead || "the team"} (team lead)${t.members ? ", " + t.members.join(" and ") : ""}, ${t.institute || "IIM Mumbai"}.`;
+      return `Nuvassa was built by ${t.lead || "the team"} (Founder and CEO)${t.members ? ", " + t.members.join(" and ") : ""}, ${t.institute || "IIM Mumbai"}.`;
     }
     if (/hi|hello|namaste|hey/.test(q)) return "Namaste! Ask me about any centre (e.g. “Talwada”), any medicine (e.g. “ORS”), stock-outs, savings, routes or how the forecast works.";
     return `I answer from the current plan. Try:\n• “Which centres will run out first?”\n• “What happens at Saiwan?”\n• “Where is ORS short?”\n• “How much does this save?”\n• “How does the forecast work?”`;
   }
 
-  // ---------- server call (Claude via the DawaSetu proxy) ----------
+  // ---------- server call (Claude via the Nuvassa proxy) ----------
   async function online(q) {
     const ep = (window.DS_CONFIG || {}).askEndpoint;
     if (!ep || !navigator.onLine) return null;
@@ -121,9 +121,9 @@
   function mount(host, mode) {
     if (document.getElementById("askPanel")) return;
     const fab = document.createElement("button"); fab.className = "askfab"; fab.id = "askFab";
-    fab.innerHTML = '<span class="spark">✦</span><span class="lbl">Ask DawaSetu</span>';
+    fab.innerHTML = '<span class="spark">✦</span><span class="lbl">Ask Nuvassa</span>';
     const p = document.createElement("div"); p.className = "ask"; p.id = "askPanel";
-    p.innerHTML = `<div class="hd"><img src="icons/logo-mark-light.svg" alt="" style="width:26px;height:26px"><div style="flex:1"><b>Ask DawaSetu</b><div style="font-size:11px;opacity:.75" id="askMode"></div></div><button class="iconbtn" id="askX" style="color:#fff;background:transparent;border:0;font-size:20px" aria-label="Close">×</button></div>
+    p.innerHTML = `<div class="hd"><img src="icons/logo-mark-light.svg" alt="" style="width:26px;height:26px"><div style="flex:1"><b>Ask Nuvassa</b><div style="font-size:11px;opacity:.75" id="askMode"></div></div><button class="iconbtn" id="askX" style="color:#fff;background:transparent;border:0;font-size:20px" aria-label="Close">×</button></div>
       <div class="msgs" id="askMsgs"></div>
       <div class="sugg" id="askSugg"></div>
       <form id="askForm"><input type="text" id="askIn" placeholder="Ask about a centre, a medicine, savings…" autocomplete="off" maxlength="400"><button class="btn primary" type="submit">Send</button></form>`;
@@ -144,11 +144,11 @@
       const t = add("ai", '<span class="typing"><span></span><span></span><span></span></span>');
       let res = await online(q), src;
       if (res && res.text) src = "Claude · from this plan";
-      else { const why = res && res.note ? " · " + res.note : ""; res = { text: offline(q) }; src = "Offline answer · from this plan" + why; console.warn("[Ask DawaSetu] offline fallback" + why); }
+      else { const why = res && res.note ? " · " + res.note : ""; res = { text: offline(q) }; src = "Offline answer · from this plan" + why; console.warn("[Ask Nuvassa] offline fallback" + why); }
       t.innerHTML = esc(res.text) + `<span class="src">${src}</span>`;
       history.push({ role: "user", content: q }, { role: "assistant", content: res.text.slice(0, 1200) });
       msgs.scrollTop = msgs.scrollHeight; busy = false;
-      DS.log(mode === "phone" ? "Pharmacist" : "District officer", "Asked DawaSetu", q.slice(0, 80));
+      DS.log(mode === "phone" ? "Pharmacist" : "District officer", "Asked Nuvassa", q.slice(0, 80));
     }
     p.querySelector("#askForm").onsubmit = e => { e.preventDefault(); ask(inp.value); };
     fab.onclick = () => { p.classList.toggle("on"); if (p.classList.contains("on")) setTimeout(() => inp.focus(), 200); };

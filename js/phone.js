@@ -1,4 +1,4 @@
-/* DawaSetu phone app: pharmacist and ASHA view in English, Hindi and Marathi.
+/* Nuvassa phone app: pharmacist and ASHA view in English, Hindi and Marathi.
    Works offline (installed to the home screen); actions taken offline wait in a queue and sync when the network returns. */
 (function () {
   "use strict";
@@ -25,15 +25,15 @@
   function shell() {
     $("#root").innerHTML = `<div class="ph">
       <div class="ph-top">
-        <div class="row1"><img src="icons/logo-mark-light.svg" alt=""><div class="w">Dawa<b>Setu</b></div><div class="sp"></div>
+        <div class="row1"><img src="icons/logo-mark-light.svg" alt=""><div class="w"><span class="nvlogo">n<span class="nvcap"><i></i><i></i></span>vassa</span></div><div class="sp"></div>
           <div class="lang">${["en", "hi", "mr"].map(l => `<button data-l="${l}">${{ en: "EN", hi: "हि", mr: "मरा" }[l]}</button>`).join("")}</div></div>
         <div class="hello" id="pHello"></div>
         <div class="centre"><span id="pCentre"></span></div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span class="net" id="pNet"><i></i><span></span></span><span class="net" style="background:rgba(244,163,64,.22)" id="pSyn"></span></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span class="net" id="pNet"><i></i><span></span></span><span class="net" style="background:rgba(255,212,59,.22)" id="pSyn"></span></div>
       </div>
       <div class="ph-body">
         <div class="ptab" id="t-home"></div><div class="ptab" id="t-stock"></div><div class="ptab" id="t-report"></div><div class="ptab" id="t-more"></div>
-        <div style="text-align:center;font-size:11px;color:var(--faint);padding:10px 0 4px">DawaSetu · Team Lead: Kartikeya Solanki · Hrishikesh Shashikant Deshmukh · Keerthivasan J · IIM Mumbai</div>
+        <div style="text-align:center;font-size:11px;color:var(--faint);padding:10px 0 4px">Nuvassa · Founder and CEO: Kartikeya Solanki · Co-founders: Hrishikesh Shashikant Deshmukh (CPGA) · Keerthivasan J (COO) · IIM Mumbai</div>
       </div>
       <nav class="tabbar">
         <button data-t="home">${IC.home}<span></span></button><button data-t="stock">${IC.stock}<span></span></button>
@@ -163,7 +163,7 @@
         <button class="btn primary big" id="rSend" style="width:100%;justify-content:center;margin-top:12px">${t.send}</button></div>
       <div class="pcard"><h4>✉️ ${t.smsTitle}</h4><div class="sms">${esc(sms)}</div>
         <a class="btn ghost" id="rSms" style="margin-top:10px;width:100%;justify-content:center" href="sms:?&body=${encodeURIComponent(sms)}">${t.smsBtn}</a>
-        <div class="faint" style="font-size:11.5px;margin-top:8px">Works on 2G and basic phones. The district SMS gateway reads the code and updates DawaSetu.</div></div>
+        <div class="faint" style="font-size:11.5px;margin-top:8px">Works on 2G and basic phones. The district SMS gateway reads the code and updates Nuvassa.</div></div>
       ${(DS.state.reports || []).length ? `<div class="pcard"><h4>✓</h4>${DS.state.reports.map(x => `<div class="medrow"><span class="tag red">${t[x.symptom] || x.symptom}</span><div style="flex:1">${esc(x.taluka)} · ${x.cases}</div></div>`).join("")}</div>` : ""}`;
     $$("#rSym button").forEach(b => b.onclick = () => { f.symptom = b.dataset.s; render(); });
     $("#rTal").onchange = e => { f.taluka = e.target.value; render(); };
@@ -186,7 +186,7 @@
       </div>
       <div class="pcard"><h4>⏳ ${t.queue} (${q.length})</h4>${q.length ? q.map(x => `<div class="medrow"><span class="tag amber">${x.type}</span><div style="flex:1;font-size:12.5px">${esc(x.label || (x.rep ? x.rep.symptom + " · " + x.rep.taluka : x.x ? D.meds[x.x.med].name : ""))}</div></div>`).join("") + `<button class="btn primary" id="mSync" style="width:100%;justify-content:center;margin-top:10px" ${online() ? "" : "disabled"}>Sync now</button>` : `<div class="faint">${t.none}</div>`}</div>
       <div class="pcard"><h4>${t.about}</h4><div style="font-size:13px;line-height:1.55">No patient turned away while medicine sits next door.<br><span class="faint">पास में दवा हो, तो कोई मरीज़ खाली हाथ न लौटे।</span></div>
-        <div class="faint" style="font-size:12px;margin-top:10px">Palghar district · ${D.phcs.length} real PHC names · ${t.synthetic}.<br>Team Lead: Kartikeya Solanki · Hrishikesh Shashikant Deshmukh · Keerthivasan J · IIM Mumbai</div>
+        <div class="faint" style="font-size:12px;margin-top:10px">Palghar district · ${D.phcs.length} real PHC names · ${t.synthetic}.<br>Founder and CEO: Kartikeya Solanki · Co-founders: Hrishikesh Shashikant Deshmukh (CPGA) · Keerthivasan J (COO) · IIM Mumbai</div>
         <a class="btn ghost" href="?view=desk" style="margin-top:12px;width:100%;justify-content:center">Open district command centre</a></div>`;
     $("#mPhc").onchange = e => { DS.set({ phc: e.target.value }); DS.log("Pharmacist", "Centre selected", DS.phc(e.target.value).name); };
     $("#mVoice").onchange = e => DS.set({ voice: e.target.checked });
@@ -200,14 +200,14 @@
   }
 
   // ---------- QR scanner ----------
-  // Box label format: DAWASETU|<med index>|<batch>|<qty>|<days to expiry>
+  // Box label format: NUVASSA| (old labels: DAWASETU|)<med index>|<batch>|<qty>|<days to expiry>
   function parse(txt) {
-    const m = /^DAWASETU\|(\d+)\|([A-Z0-9-]+)\|(\d+)\|(\d+)$/.exec((txt || "").trim());
+    const m = /^(?:DAWASETU|NUVASSA)\|(\d+)\|([A-Z0-9-]+)\|(\d+)\|(\d+)$/.exec((txt || "").trim());
     if (!m || +m[1] >= D.meds.length) return null;
     return { phc: DS.state.phc, med: +m[1], batch: m[2], qty: Math.min(100000, +m[3]), exp: +m[4] };
   }
   function receive(x) {
-    if (!x) { DS.toast("Not a DawaSetu box label", "⚠️"); return; }
+    if (!x) { DS.toast("Not a Nuvassa box label", "⚠️"); return; }
     if ((DS.state.scanned || []).some(s => s.batch === x.batch && s.phc === x.phc)) { DS.toast("Batch " + x.batch + " already added", "ℹ️"); return; }
     act({ type: "scan", k: "scan" + x.batch, x, label: `${x.qty} × ${D.meds[x.med].name}` });
     if (navigator.vibrate) navigator.vibrate([40, 30, 40]);
@@ -225,7 +225,7 @@
     $("#scDemo").onclick = () => {
       const my = mine(); const worst = my.meds[0];
       const batch = "DM" + Math.floor(1000 + Math.random() * 9000);
-      closeScanner(); receive(parse(`DAWASETU|${worst.i}|${batch}|${Math.max(100, Math.round(worst.s.rate * 21 / 50) * 50)}|540`));
+      closeScanner(); receive(parse(`NUVASSA|${worst.i}|${batch}|${Math.max(100, Math.round(worst.s.rate * 21 / 50) * 50)}|540`));
     };
     const v = box.querySelector("video");
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { $("#scMsg").textContent = "Camera not available here. Use the demo box."; return; }
@@ -251,7 +251,7 @@
   shell(); render();
   DS.on(why => { document.documentElement.dataset.theme = DS.state.theme; render(); });
   if (window.DSAsk) DSAsk.mount(document.body, "phone");
-  if (!DS.state.audit.length) DS.log("System", "DawaSetu started", "Palghar · phone app");
+  if (!DS.state.audit.length) DS.log("System", "Nuvassa started", "Palghar · phone app");
   // alert sound and voice when a new plan reaches this centre
   let lastApplied = DS.state.applied;
   DS.on(() => {

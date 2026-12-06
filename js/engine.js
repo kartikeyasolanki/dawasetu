@@ -1,5 +1,5 @@
 /*
- * DawaSetu engine (JavaScript) - the same algorithm as engine/rebalance.py,
+ * Nuvassa engine (JavaScript) - the same algorithm as engine/rebalance.py,
  * so the app can re-plan live when a slider moves. Works in the browser and in Node.
  *
  * Steps:  forecast -> risk -> find needs & spares -> match nearest donors (FEFO)
