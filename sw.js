@@ -1,5 +1,5 @@
 /* DawaSetu offline cache: the whole app works with no network once opened. */
-const CACHE = "dawasetu-v1796530319";
+const CACHE = "dawasetu-v1796534580";
 const ASSETS = [
 "./css/app.css",
 "./data/ds-data.js",
@@ -28,6 +28,15 @@ const ASSETS = [
 "./js/phone.js",
 "./js/scenarios.js",
 "./manifest.webmanifest",
+"./public/app.css",
+"./public/app.js",
+"./public/data.js",
+"./public/index.html",
+"./public/partner.css",
+"./public/partner.html",
+"./public/partner.js",
+"./public/shared.js",
+"./public/showcase.html",
 "./showcase.html",
 "./vendor/jsQR.js",
 "./vendor/qrcode.js",
