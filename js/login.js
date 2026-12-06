@@ -2,7 +2,7 @@
    A presentation gate for the prototype, not real security: the check runs in the browser.
    Pages inside the showcase frames skip it (the outer page already asked). */
 (function () {
-  var USER = "kartikeya", PASS = "123", KEY = "ds_signed_in";
+  var USER = "123", PASS = "123", KEY = "ds_signed_in";
   var framed = false;
   try { framed = window.top !== window.self; } catch (e) { framed = true; }
   var ok = false;
