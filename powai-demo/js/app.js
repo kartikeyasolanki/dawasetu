@@ -39,7 +39,7 @@
     const m = Math.max(0, Math.round((Date.now() - ts) / 60000));
     if (m < 1) return "just now"; if (m < 60) return m + " min ago";
     const h = Math.round(m / 60); if (h < 24) return h + (h === 1 ? " hour ago" : " hours ago");
-    return Math.round(h / 24) + (h < 48 ? " day ago" : " days ago");
+    const d = Math.round(h / 24); return d + (d === 1 ? " day ago" : " days ago");
   }
   function km(a, b) {
     const R = 6371, r = Math.PI / 180, dLa = (b.lat - a.lat) * r, dLo = (b.lng - a.lng) * r;
@@ -182,7 +182,7 @@
       const so = $("#sort"); if (so) so.onchange = () => { sortBy = so.value; renderList(); };
     }
     L.querySelectorAll("[data-ph]").forEach((el) => (el.onclick = (e) => {
-      if (e.target.closest("[data-res]")) return;
+      if (e.target.closest("[data-res]") || e.target.closest("[data-call]")) return;
       selPh = el.dataset.ph; L.querySelectorAll(".ph").forEach((x) => x.classList.toggle("sel", x === el)); focusPh(selPh);
     }));
     L.querySelectorAll("[data-res]").forEach((b) => (b.onclick = () => reserve(b.dataset.res, selMed)));
@@ -195,7 +195,7 @@
       <div><div class="nm">${esc(p.name)} ${badge()}</div><div class="sub">${esc(p.area)} · ${esc(p.hours)}${p.delivery ? " · Delivers" : ""}</div></div>
       <div class="rt"><div class="km">${d.toFixed(1)} km</div>${Math.max(2, Math.round(d * 13))} min walk</div>
       <div class="row">${s ? tag(s) : ""}<span class="faint" style="font-size:12px">${stale ? "Last update " + ago(lastUpdate(p.id)) + ", call first" : "Updated " + ago(s ? stockOf(p.id, selMed).ts : lastUpdate(p.id))}</span><span class="sp"></span>
-      ${s ? (canRes ? `<button class="btn pri sm" data-res="${p.id}">Reserve</button>` : `<a class="btn sec sm" href="tel:${p.phone.replace(/ /g, "")}">Call</a>`) : ""}</div>
+      <button class="btn sec sm" data-call="${p.id}" aria-label="Call ${esc(p.name)}">📞 Call</button>${canRes ? `<button class="btn pri sm" data-res="${p.id}">Reserve</button>` : ""}</div>
     </div>`;
   }
 
@@ -242,13 +242,33 @@
       <div class="r"><span>Pharmacist</span><b>${esc(p.pharmacist)}</b></div>
       <div class="r"><span>Stock updated</span><b>${ago(s ? stockOf(p.id, selMed).ts : lastUpdate(p.id))}</b></div>
       <div class="r"><span>Verified on</span><b>${esc(p.verifiedOn)}</b></div>
-      ${can ? `<button class="btn pri" data-pres="1">Reserve for pickup</button>` : selMed ? `<a class="btn sec" href="tel:${p.phone.replace(/ /g, "")}">Call ${esc(p.phone)}</a>` : `<div class="faint" style="font-size:12px;margin-top:8px">Search a medicine to see this pharmacy's stock.</div>`}</div>`;
+      ${can ? `<button class="btn pri" data-pres="1">Reserve for pickup</button>` : !selMed ? `<div class="faint" style="font-size:12px;margin-top:8px">Search a medicine to see this pharmacy's stock.</div>` : ""}
+      <button class="btn sec" data-call="${p.id}" style="margin-top:6px">📞 Call ${esc(p.phone)}</button></div>`;
   }
   function focusPh(pid) {
     renderMap();
     const p = phById[pid];
     if (map && markers[pid]) { map.flyTo([p.lat, p.lng], Math.max(map.getZoom(), 15), { duration: 0.6 }); setTimeout(() => markers[pid].openPopup(), 650); }
   }
+
+  /* ---------------- Call the pharmacy ----------------
+     Demo numbers are made up and could belong to real people, so the demo never dials them.
+     In the pilot, set REAL_CALLS = true: partner numbers are verified at onboarding (playbook P2). */
+  const REAL_CALLS = false;
+  function callPharmacy(pid) {
+    const p = phById[pid]; if (!p) return;
+    const num = p.phone.replace(/ /g, "");
+    if (REAL_CALLS) { location.href = "tel:" + num; return; }
+    S.calls = S.calls || {}; S.calls[pid] = (S.calls[pid] || 0) + 1; save();
+    modal("Call the pharmacy", `
+      <div class="res"><div class="t"><span>${esc(p.name)} ${badge().replace("<img", '<img style="width:16px;vertical-align:-3px"')}</span><span class="faint" style="font-weight:500">${dist(p).toFixed(1)} km</span></div>
+        <div class="s">${esc(p.area)} · ${esc(p.hours)} · Pharmacist ${esc(p.pharmacist)}</div></div>
+      <div class="ticket"><div class="faint" style="font-size:12px;letter-spacing:.1em;text-transform:uppercase">Verified phone number</div><div class="code" style="font-size:30px;letter-spacing:.04em">${esc(p.phone)}</div>
+        <div class="status-line">📞 In the real app, tapping Call dials the pharmacy directly from your phone.</div></div>
+      <div class="hint">Demo: this number is made up, so we don't dial it. Ask the pharmacist to hold the medicine, or reserve it here and get a pickup code.</div>
+      <button class="btn ghost full" id="cc">Close</button>`, (w, close) => { $("#cc", w).onclick = close; });
+  }
+  document.addEventListener("click", (e) => { const b = e.target.closest("[data-call]"); if (b) { e.preventDefault(); e.stopPropagation(); callPharmacy(b.dataset.call); } }, true);
 
   /* ---------------- Modal helpers ---------------- */
   function modal(title, body, onMount) {
@@ -377,6 +397,7 @@
         ${r.status === "pending" ? `<div class="hint">Pharmacies accept within 15 minutes, or we cancel and suggest another one. ${partnerAlive() ? "Open the DawaSetu Partner screen to accept it." : "(Demo: it will be accepted automatically in a few seconds.)"}</div>` : ""}
         ${r.status === "declined" ? `<button class="btn pri full" id="other">See other pharmacies</button>` : ""}
         ${r.status === "accepted" ? `<a class="btn sec full" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}">Directions</a>` : ""}
+        <button class="btn sec full" data-call="${p.id}">📞 Call ${esc(p.name)}</button>
         <button class="btn ghost full" id="cl">Close</button>`, (w, close) => {
         $("#cl", w).onclick = close;
         const o = $("#other", w); if (o) o.onclick = () => { close(); sortBy = "stock"; renderList(); };
@@ -411,7 +432,7 @@
       </div>
       <div class="kpis">
         <div class="kpi"><div class="l">People who searched near you today</div><div class="v num">${searches}</div><div class="d up">▲ 18% vs last week</div></div>
-        <div class="kpi"><div class="l">Reservations today</div><div class="v num">${mine.length + 6}</div><div class="d ${pend.length ? "dn" : "up"}">${pend.length ? pend.length + " waiting for you" : "All handled"}</div></div>
+        <div class="kpi"><div class="l">Reservations today</div><div class="v num">${mine.length + 6}</div><div class="d ${pend.length ? "dn" : "up"}">${pend.length ? pend.length + " waiting for you" : "All handled"} · ${((S.calls || {})[p.id] || 0) + 4} calls via DawaSetu</div></div>
         <div class="kpi"><div class="l">Fulfilment rate (30 days)</div><div class="v num">${Math.max(80, 96 - (S.strikes[p.id] || 0) * 4)}%</div><div class="d ${S.strikes[p.id] ? "dn" : "up"}">${S.strikes[p.id] ? S.strikes[p.id] + " strike" + (S.strikes[p.id] > 1 ? "s" : "") + " this month" : "No strikes this month"}</div></div>
         <div class="kpi"><div class="l">Stock last checked</div><div class="v num" style="font-size:24px;margin-top:8px">${fr < 1 ? "Just now" : ago(lu)}</div><div class="d"><button class="btn pri sm" id="allok" style="margin-top:6px">Mark all checked now</button></div></div>
       </div>
