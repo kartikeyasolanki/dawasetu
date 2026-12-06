@@ -309,3 +309,46 @@ h3.pt{margin-top:22px}
 .sw input:checked+i{background:var(--teal3)}
 .sw input:checked+i::after{transform:translateX(18px)}
 .rx.refill>div:first-child{background:var(--cream);color:var(--saffron-d)}
+/* added: quick actions, SOS, ratings, family, prescription scan */
+.quick{position:relative;z-index:2;display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;max-width:760px}
+.quick>*{flex:1;min-width:220px;display:flex;align-items:center;gap:10px;text-align:left;color:#fff;text-decoration:none;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);border-radius:14px;padding:10px 14px;transition:.15s}
+.quick>*:hover{background:rgba(255,255,255,.24)}
+.quick svg{width:26px;height:26px;padding:6px;border-radius:10px;background:var(--saffron);color:#3A2104;box-sizing:content-box}
+.quick a svg{background:#25D366;color:#fff}
+.quick b{display:block;font-size:14.5px}.quick small{font-size:12px;opacity:.8}
+.sos{position:fixed;right:18px;bottom:84px;z-index:31;display:flex;align-items:center;gap:6px;background:linear-gradient(135deg,#F2777B,var(--red));color:#fff;font-weight:800;letter-spacing:.06em;padding:11px 15px;border-radius:999px;box-shadow:0 10px 26px -8px rgba(217,63,69,.8);animation:sosg 2.4s infinite}
+@keyframes sosg{0%,100%{box-shadow:0 10px 26px -8px rgba(217,63,69,.8),0 0 0 0 rgba(217,63,69,.45)}50%{box-shadow:0 10px 26px -8px rgba(217,63,69,.8),0 0 0 10px rgba(217,63,69,0)}}
+.sosh{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.sosi{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,#F2777B,var(--red));color:#fff;flex:none}
+.sosi svg{width:26px;height:26px}
+.btn.redfill{background:var(--red);box-shadow:0 8px 18px -8px rgba(217,63,69,.9);text-decoration:none}
+.btn.redfill:hover{background:#B9343A}
+.rx.em .minis{margin-top:6px}.rx.em .mini{font-size:11px}
+.meta.acc{font-weight:600}
+.okline{display:flex;align-items:center;gap:6px;color:#13734D;font-weight:600;font-size:13px;margin-top:10px}
+.okline svg{width:15px;height:15px}
+.rate{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:12px}
+.rate .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0 4px}
+.stars{display:flex;margin-left:auto}
+.stars button{font-size:22px;color:#D5DEDB;padding:0 2px;line-height:1}
+.stars button.on{color:var(--saffron)}
+.fam{margin-bottom:14px}
+.famrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.famrow button{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:14px;padding:7px 12px 7px 7px;background:#fff;text-align:left}
+.famrow button i{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--mint);color:var(--teal);font-style:normal;font-weight:800}
+.famrow button b{display:block;font-size:13.5px}.famrow button small{font-size:11.5px;color:var(--mute)}
+.famrow button.on{border-color:var(--teal);background:var(--mint2);box-shadow:0 0 0 3px rgba(19,160,138,.15)}
+.famrow button.on i{background:var(--teal);color:#fff}
+.famrow .add{border-style:dashed;color:var(--teal);font-weight:700;font-size:13px;padding:7px 14px}
+.scanopts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.scanbtn{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;border:2px dashed #BFDCD5;border-radius:16px;padding:18px 10px;cursor:pointer;background:var(--mint2);margin:0!important}
+.scanbtn svg{width:30px;height:30px;color:var(--teal)}
+.scanbtn b{font-size:14px}.scanbtn span{font-size:12px;color:var(--mute);font-weight:400}
+.scanbtn:hover{border-color:var(--teal3)}
+.scanview{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);margin:12px 0 6px;max-height:340px;background:#F4F1E6}
+.scanview img,.scanview svg.rxpaper{display:block;width:100%;height:auto;max-height:340px;object-fit:contain;stroke:none;fill:initial}
+.scanline{position:absolute;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--teal3),transparent);box-shadow:0 0 18px 6px rgba(19,160,138,.45);animation:scan 1.3s ease-in-out infinite alternate}
+@keyframes scan{from{top:4%}to{top:94%}}
+.center{text-align:center}
+.found .rx>div:first-child{background:#E3F6EE;color:#13734D}
+@media (max-width:600px){.sos{bottom:74px;right:12px;padding:10px 12px}.sos span{display:none}.quick>*{min-width:0}.scanopts{grid-template-columns:1fr}}

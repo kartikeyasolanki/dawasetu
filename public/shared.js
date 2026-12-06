@@ -76,5 +76,19 @@
     trend: '<svg viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>',
     lock: '<svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
   };
-  window.DSPS = { $, $$, esc, km, med, ph, level, ago, rs, load, save, reserve, update, onChange, partnerAlive, saveStock, applyStockEdits, mapSVG, ICON };
+  const ALIAS = { "इंसुलिन": "insr", "इन्सुलिन": "insr", "insulin": "insr", "शुगर": "metf", "मधुमेह": "metf", "sugar": "metf", "बुखार": "para", "ताप": "para", "fever": "para", "पैरासिटामोल": "para", "पॅरासिटामॉल": "para", "दमा": "salb", "अस्थमा": "salb", "asthma": "salb", "बीपी": "amlo", "bp": "amlo", "blood pressure": "amlo", "एसिडिटी": "pant", "acidity": "pant", "दस्त": "ors", "जुलाब": "ors", "loose motion": "ors", "सांप": "asv", "साप": "asv", "snake": "asv", "एलर्जी": "cetz", "allergy": "cetz", "खांसी": "cetz", "थायराइड": "levo", "thyroid": "levo", "मलेरिया": "act", "malaria": "act" };
+  // free text (typed, spoken or WhatsApp) -> medicine id / town id
+  const parseMed = txt => { const v = String(txt || "").toLowerCase().trim(); if (!v) return null;
+    const k = Object.keys(ALIAS).sort((a, b) => b.length - a.length).find(w => v.includes(w)); if (k) return ALIAS[k];
+    const m = D.meds.find(x => v.includes(x.name.toLowerCase().split(" ")[0]) || v.includes(x.id)); return m ? m.id : null; };
+  const TALIAS = { "पवई": "powai", "अंधेरी": "andheri", "बांद्रा": "bandra", "दादर": "dadar", "कुर्ला": "kurla", "घाटकोपर": "ghatkopar", "बोरीवली": "borivali", "मलाड": "malad", "धारावी": "dharavi", "कोलाबा": "colaba", "hiranandani": "powai", "chandivali": "powai", "lokhandwala": "andheri", "versova": "andheri", "bkc": "kurla", "sion": "dharavi" };
+  const parseTown = txt => { const v = String(txt || "").toLowerCase(); const t = D.towns.find(x => v.includes(x.id) || v.includes(x.name.toLowerCase())); if (t) return t.id; const k = Object.keys(TALIAS).find(w => v.includes(w)); return k ? TALIAS[k] : null; };
+  // stock accuracy: share of reservations where the medicine was really there (synthetic, stable per pharmacy)
+  const accuracy = p => { if (p.updatedMin > 1440) return 81 + (parseInt(p.id.slice(3), 10) % 6); return 92 + (parseInt(p.id.slice(3), 10) * 7 % 8); };
+  const isOpen = p => { if (p.open24) return true; const n = new Date(), h = n.getHours() + n.getMinutes() / 60, [ch, cm] = p.closes.split(":").map(Number); return h >= 8.5 && h < ch + cm / 60; };
+  const SAMPLE_RX = `<svg class="rxpaper" viewBox="0 0 360 440" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="440" rx="8" fill="#FFFDF6"/><rect width="360" height="64" rx="8" fill="#E8F1EE"/><text x="18" y="28" font-family="Inter" font-weight="700" font-size="14" fill="#0B5D51">MCGM Urban Health Centre, Powai</text><text x="18" y="48" font-family="Inter" font-size="11" fill="#3C534E">Dr. A. Kulkarni, MBBS · Reg. MMC 2011/04/1234 (demo)</text>
+    <text x="18" y="92" font-family="Inter" font-size="11" fill="#6B807B">Patient: Anita Patil, 54 F · ABHA 91-4417-…-5836 · 6 Dec 2026</text><text x="18" y="140" font-family="serif" font-style="italic" font-size="34" fill="#1E3A8A">℞</text>
+    <g font-family="'Segoe Script','Bradley Hand','Comic Sans MS',cursive" font-size="17" fill="#1E3A8A"><text x="56" y="140">Tab Metformin 500mg</text><text x="80" y="164" font-size="14">1 — 0 — 1 × 30 days</text><text x="56" y="210">Tab Amlodipine 5mg</text><text x="80" y="234" font-size="14">0 — 0 — 1 × 30 days</text><text x="56" y="280">Tab Pantoprazole 40mg</text><text x="80" y="304" font-size="14">1 — 0 — 0 before food × 14 d</text></g>
+    <path d="M230 380c20-18 40 10 60-6s20-12 40 0" stroke="#1E3A8A" stroke-width="2" fill="none"/><text x="236" y="408" font-family="Inter" font-size="10" fill="#6B807B">Signature</text></svg>`;
+  window.DSPS = { $, $$, esc, km, med, ph, level, ago, rs, load, save, reserve, update, onChange, partnerAlive, saveStock, applyStockEdits, mapSVG, ICON, ALIAS, parseMed, parseTown, accuracy, isOpen, SAMPLE_RX };
 })();

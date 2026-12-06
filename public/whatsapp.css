@@ -1,0 +1,38 @@
+body.wa{background:radial-gradient(900px 600px at 0 0,#11705F,#073F37 60%,#03221E);min-height:100vh;color:#fff}
+.wawrap{display:flex;gap:48px;align-items:center;justify-content:center;min-height:100vh;padding:24px}
+.waside{max-width:420px}
+.waside img{width:54px;height:54px;border-radius:14px;background:rgba(255,255,255,.12);padding:6px}
+.waside h1{font-size:36px;line-height:1.1;margin:14px 0 10px}.waside h1 span{color:#25D366}
+.waside p{opacity:.88;font-size:16px}
+.waside ul{padding-left:18px;line-height:1.9;opacity:.92}
+.waside .muted2{font-size:13px;opacity:.7}.waside a{color:#9FF0C0}
+.waphone{width:400px;height:min(780px,92vh);display:flex;flex-direction:column;border-radius:34px;overflow:hidden;background:#ECE5DD;box-shadow:0 0 0 10px #1b1f27,0 40px 90px rgba(0,0,0,.55);color:#111}
+.wahead{display:flex;align-items:center;gap:10px;background:#075E54;color:#fff;padding:14px 14px 12px}
+.waback{color:#fff;text-decoration:none;font-size:30px;line-height:1;padding:0 4px}
+.wahead img{width:38px;height:38px;border-radius:50%;background:#0B5D51;padding:4px}
+.wahead b{display:flex;align-items:center;gap:6px;font-size:16px}
+.wahead b i{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;background:#25D366;color:#fff;font-size:10px;font-style:normal}
+.wahead small{font-size:12px;opacity:.85}
+.wachat{flex:1;overflow-y:auto;padding:12px 10px;display:flex;flex-direction:column;gap:6px;
+  background-color:#ECE5DD;background-image:radial-gradient(rgba(0,0,0,.035) 1px,transparent 1.5px);background-size:18px 18px}
+.b{max-width:84%;padding:7px 10px 18px;border-radius:10px;font-size:14.5px;line-height:1.42;position:relative;box-shadow:0 1px .5px rgba(0,0,0,.13);white-space:pre-line;word-wrap:break-word}
+.b.in{background:#fff;align-self:flex-start;border-top-left-radius:2px}
+.b.out{background:#DCF8C6;align-self:flex-end;border-top-right-radius:2px}
+.b time{position:absolute;right:8px;bottom:3px;font-size:10.5px;color:#667781}
+.b.out time::after{content:" ✓✓";color:#53BDEB}
+.b b{font-weight:700}
+.b img,.b svg.rxpaper{display:block;width:200px;height:auto;border-radius:6px;margin-bottom:4px;stroke:none;fill:initial}
+.b .card{background:#F0F7F4;border-left:4px solid #25D366;border-radius:6px;padding:6px 8px;margin:6px 0 2px;white-space:normal}
+.b .card div{margin:3px 0}
+.typing{align-self:flex-start;background:#fff;border-radius:10px;padding:10px 14px;box-shadow:0 1px .5px rgba(0,0,0,.13)}
+.typing i{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:#9AA5AB;animation:ty 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes ty{50%{transform:translateY(-4px);opacity:.5}}
+.day{align-self:center;background:#E1F2FB;color:#54656F;font-size:12px;padding:4px 10px;border-radius:8px;margin:4px 0}
+.waquick{display:flex;gap:6px;overflow-x:auto;padding:6px 8px;background:#ECE5DD}
+.waquick button{flex:none;background:#fff;color:#075E54;border:1px solid #CFE4DD;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600}
+.wabar{display:flex;gap:6px;align-items:center;padding:8px;background:#F0F0F0}
+.wabar input{flex:1;min-width:0;border:0;border-radius:22px;padding:11px 14px;font-size:15px;outline:0}
+.waatt{width:40px;height:40px;border-radius:50%;background:#fff;font-size:18px}
+.wasend{width:44px;height:44px;border-radius:50%;background:#00A884;color:#fff;font-size:18px}
+@media (max-width:860px){.waside{display:none}.wawrap{padding:0}.waphone{width:100%;height:100vh;height:100dvh;border-radius:0;box-shadow:none}}

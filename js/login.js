@@ -2,7 +2,9 @@
    A presentation gate for the prototype, not real security: the check runs in the browser.
    Pages inside the showcase frames skip it (the outer page already asked). */
 (function () {
-  var USER = "123", PASS = "123", KEY = "ds_signed_in";
+  var O = window.DS_LOGIN || {};
+  var BASE = (document.currentScript && document.currentScript.src || "").replace(/js\/login\.js.*$/, "");
+  var USER = "123", PASS = "123", KEY = O.key || "ds_signed_in";
   var framed = false;
   try { framed = window.top !== window.self; } catch (e) { framed = true; }
   var ok = false;
@@ -152,13 +154,13 @@
     d.innerHTML =
       '<div class="Lbg"></div><div class="Lblob Lb1"></div><div class="Lblob Lb2"></div><div class="Lblob Lb3"></div><div class="Ldots"></div>' +
       '<div class="Lwrap"><section class="Lhero">' + net() +
-        '<div class="Lbrand"><img src="icons/logo-mark-light.svg" alt=""><div><b>Dawa<span>Setu</span></b><small>दवा सेतु · the medicine bridge</small></div></div>' +
+        '<div class="Lbrand"><img src="' + BASE + 'icons/logo-mark-light.svg" alt=""><div><b>Dawa<span>Setu</span></b><small>दवा सेतु · the medicine bridge</small></div></div>' +
         '<h1>No patient turned away while <em>medicine sits next door.</em></h1>' +
         '<p class="Llead">Forecasts medicine stock-outs at every primary health centre and moves spare stock between neighbours before anyone runs out.</p>' +
         '<div class="Lchips"><span class="Lchip" style="--c:#7FD1B9"><i></i>46 PHCs · Palghar</span><span class="Lchip" style="--c:#F4A340"><i></i>14-day forecast</span><span class="Lchip" style="--c:#2FA37A"><i></i>Share first, buy last</span><span class="Lchip" style="--c:#E5484D"><i></i>Works offline</span></div>' +
       '</section><section class="Lside"><form class="Lcard" id="dsLF" autocomplete="on" novalidate>' +
-        '<div class="Lbadge"><i></i>District command centre</div>' +
-        '<h2>Welcome back</h2><p class="Lsub">Sign in to plan today\'s medicine transfers.</p>' +
+        '<div class="Lbadge"><i></i>' + (O.badge || 'District command centre') + '</div>' +
+        '<h2>Welcome back</h2><p class="Lsub">' + (O.sub || 'Sign in to plan today\'s medicine transfers.') + '</p>' +
         '<label for="dsU">Username</label><div class="Lfield">' + ICU + '<input id="dsU" name="username" autocomplete="username" placeholder="Enter your username" autocapitalize="none" spellcheck="false"></div>' +
         '<label for="dsP">Password</label><div class="Lfield">' + ICL + '<input id="dsP" name="password" type="password" autocomplete="current-password" placeholder="Enter your password"><button type="button" class="Leye" id="dsEye" aria-label="Show password">' + EYE + '</button></div>' +
         '<div class="Lrow"><label style="margin:0;font-weight:500;display:flex;align-items:center"><input type="checkbox" id="dsKeep">Keep me signed in</label><span>Secure · audit-logged</span></div>' +
@@ -167,7 +169,7 @@
         '<div class="Lhint"><span>Demo access for judges</span><button type="button" id="dsDemo">Fill demo login</button></div>' +
       '</form></section></div>' +
       '<div class="Lfoot">IIM Mumbai Buildathon 2026 · Synthetic demo data</div>' +
-      '<div class="Lwelcome"><div><div class="Ltick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div><b>Welcome, Kartikeya</b><span>Opening the Palghar command centre…</span></div></div>';
+      '<div class="Lwelcome"><div><div class="Ltick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div><b>Welcome, Kartikeya</b><span>' + (O.welcome || 'Opening the Palghar command centre…') + '</span></div></div>';
     document.body.appendChild(d);
     var f = d.querySelector("#dsLF"), u = d.querySelector("#dsU"), p = d.querySelector("#dsP"), go = d.querySelector("#dsGo"), err = d.querySelector("#dsErr"), card = f;
     setTimeout(function () { try { u.focus({ preventScroll: true }); } catch (e) {} }, 400);

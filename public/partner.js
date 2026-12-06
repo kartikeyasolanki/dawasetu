@@ -85,7 +85,7 @@
       const m = med(r.mid), mine = r.pid === p.id, have = p.stock[r.mid] || 0;
       return `<article class="inc ${r.status}" data-id="${r.id}">
         <div class="i1"><div><h3>${esc(r.mname)} × ${r.qty}</h3><p>${esc(r.who)}${r.abha ? " · ABHA linked" : ""} · ${new Date(r.at).toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" })}${mine ? "" : ` · for ${esc(r.pname)} (shown for demo)`}</p></div><b>${rs(r.amount)}</b></div>
-        <div class="i2">${r.mode === "delivery" ? `<span class="tag ja">${ICON.nav}Home delivery · ₹30</span>` : `<span class="tag">Counter pickup</span>`}${r.rx ? `<span class="tag rx">${ICON.rx}e-prescription shared via ABHA</span>` : `<span class="tag ok">No prescription needed</span>`}<span class="tag">${have} in stock</span>${m && m.cold ? `<span class="tag cold">${ICON.snow}Keep cold</span>` : ""}</div>
+        <div class="i2">${r.via === "whatsapp" ? `<span class="tag ok">via WhatsApp</span>` : ""}${r.mode === "delivery" ? `<span class="tag ja">${ICON.nav}Home delivery · ₹30</span>` : `<span class="tag">Counter pickup</span>`}${r.rx ? `<span class="tag rx">${ICON.rx}e-prescription shared via ABHA</span>` : `<span class="tag ok">No prescription needed</span>`}<span class="tag">${have} in stock</span>${m && m.cold ? `<span class="tag cold">${ICON.snow}Keep cold</span>` : ""}</div>
         <div class="i3">${r.status === "requested" ? `<button class="btn sm" data-a="accept">${ICON.check}Accept and hold</button><button class="btn red sm" data-a="decline">Can't hold</button>${r.rx ? `<button class="btn ghost sm" data-a="rx">${ICON.rx}View prescription</button>` : ""}` :
           r.status === "ready" ? `<span class="codebig">${r.code}</span><span class="muted small">Held till ${new Date(r.holdTill).toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" })}</span><button class="btn ghost sm" data-a="picked">Mark picked up</button>` :
           r.status === "declined" ? `<span class="muted small">Declined · customer offered the next nearest partner</span>` : `<span class="muted small">${ICON.check} Picked up</span>`}</div></article>`;
@@ -134,7 +134,7 @@
     $("#bars").innerHTML = demand.map(([id, n]) => { const m = med(id), out = level(p, m) === "out";
       return `<div class="bar"><span>${esc(m.name.split(" ").slice(0, 2).join(" "))}${out ? ` <em class="outm">you're out</em>` : ""}</span><span class="tr"><i class="${out ? "hot" : ""}" style="width:${(n / max * 100).toFixed(0)}%"></i></span><b>${n}</b></div>`; }).join("");
     const miss = demand.filter(([id]) => level(p, med(id)) === "out").map(([id, n]) => ({ m: med(id), n }));
-    $("#tipTxt").innerHTML = miss.length ? `<b>${miss.map(x => esc(x.m.name.split(" ")[0])).join(", ")}</b>: ${miss.reduce((a, x) => a + x.n, 0)} people searched near you this week while you were out of stock. Stocking ${miss.length > 1 ? "them" : "it"} could bring roughly ${rs(miss.reduce((a, x) => a + x.n * x.m.mrp * .6, 0))} more sales a week.` : `You had every top-searched medicine in stock this week. Well done.`;
+    $("#tipTxt").innerHTML = miss.length ? `<b>${miss.map(x => esc(/insulin/i.test(x.m.name)?"Insulin":x.m.name.split(" ")[0])).join(", ")}</b>: ${miss.reduce((a, x) => a + x.n, 0)} people searched near you this week while you were out of stock. Stocking ${miss.length > 1 ? "them" : "it"} could bring roughly ${rs(miss.reduce((a, x) => a + x.n * x.m.mrp * .6, 0))} more sales a week.` : `You had every top-searched medicine in stock this week. Well done.`;
   }
 
   S.onChange(() => { reservations(); });

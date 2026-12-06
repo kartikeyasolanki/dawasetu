@@ -1,5 +1,5 @@
 /* DawaSetu offline cache: the whole app works with no network once opened. */
-const CACHE = "dawasetu-v1796549248";
+const CACHE = "dawasetu-v1796550161";
 const ASSETS = [
 "./css/app.css",
 "./data/ds-data.js",
@@ -10,6 +10,9 @@ const ASSETS = [
 "./fonts/Inter-SemiBold.woff2",
 "./fonts/NotoDeva.woff2",
 "./fonts/SpaceGrotesk.woff2",
+"./hq/hq.css",
+"./hq/hq.js",
+"./hq/index.html",
 "./icons/icon-180.png",
 "./icons/icon-192.png",
 "./icons/icon-32.png",
@@ -37,6 +40,9 @@ const ASSETS = [
 "./public/partner.js",
 "./public/shared.js",
 "./public/showcase.html",
+"./public/whatsapp.css",
+"./public/whatsapp.html",
+"./public/whatsapp.js",
 "./showcase.html",
 "./vendor/jsQR.js",
 "./vendor/qrcode.js",
