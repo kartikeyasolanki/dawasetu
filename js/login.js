@@ -6,6 +6,7 @@
   var framed = false;
   try { framed = window.top !== window.self; } catch (e) { framed = true; }
   var ok = false;
+  try { if (/[?&]login\b/.test(location.search)) { sessionStorage.removeItem(KEY); localStorage.removeItem(KEY); } } catch (e) {}
   try { ok = sessionStorage.getItem(KEY) === "1" || localStorage.getItem(KEY) === "1"; } catch (e) {}
   if (framed || ok) return;
 
