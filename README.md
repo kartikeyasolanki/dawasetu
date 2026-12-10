@@ -2,6 +2,8 @@
 
 **No patient turned away while medicine sits next door.**
 
+> **Showcase repository.** This is the prototype as shown at the IIM Mumbai Buildathon on 6 December 2026, and it is kept as it was. The company website is at https://nuvassa.kartikeya-k-solanki.workers.dev
+
 Nuvassa predicts medicine stock-outs at Primary Health Centres (PHCs) and moves spare stock between nearby centres before buying more. Built for the IIM Mumbai Buildathon, 6 December 2026.
 
 - **Live app:** https://kartikeyasolanki.github.io/dawasetu/ (laptop command centre; on a phone it opens the pharmacist app, which can be added to the home screen and works offline)
@@ -27,3 +29,6 @@ Palghar district, Maharashtra: the 46 PHC names and talukas are real (Maharashtr
 
 ## Team
 **Kartikeya Solanki** (Founder and CEO) · Hrishikesh Shashikant Deshmukh (Co-founder, Chief of Partnerships and Government Affairs) · Keerthivasan J (Co-founder, COO) · IIM Mumbai
+
+## Rights
+© 2026 the Nuvassa founders. All rights reserved. The code is published so it can be viewed; no licence to reuse it is granted.
